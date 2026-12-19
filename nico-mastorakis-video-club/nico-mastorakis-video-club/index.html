@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunset Video Club · Nico Mastorakis</title>
+<meta name="description" content="A 90s Los Angeles video rental store. Pick a Nico Mastorakis tape off the shelf, turn it over and read the back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Tilt+Neon&family=Barlow+Condensed:wght@500;600;700&family=Special+Elite&family=Yellowtail&display=swap">
+<style>
+:root{--wood:url(p/wood.jpg) 0 30%/1500px auto;--woodD:url(p/wood-back.jpg) 0 0/700px auto;color-scheme:dark;--bg:#0b0910;--ink:#f3ece4;--pink:#ff3d8b;--cyan:#38e6ff;--gold:#ffc94a;--caseW:110px;--caseH:191px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow Condensed",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== BACKGROUND: the out-of-focus store ===== -->
+<style>
+#bg{position:fixed;inset:-40px;overflow:hidden;filter:blur(9px) saturate(1.15);transform:scale(1.02)}
+#bg .wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,#2a1838 0,#160f22 45%,#0a0810 80%)}
+#bg .ceil{position:absolute;left:0;right:0;top:0;height:16%;background:#191521;border-bottom:6px solid #0d0b12}
+#bg .tube{position:absolute;top:30%;height:14px;width:18%;background:#fffdf4;border-radius:8px;box-shadow:0 0 30px 12px rgba(255,250,225,.45),0 0 120px 40px rgba(220,235,255,.18)}
+#bg .posters{position:absolute;top:19%;left:2%;right:2%;display:flex;justify-content:space-between;gap:2%}
+#bg .posters img{width:8.4%;aspect-ratio:.68;object-fit:cover;border:6px solid #1a1a1a;box-shadow:0 0 40px rgba(255,180,220,.25);opacity:.92}
+#bg .neon{position:absolute;top:47%;left:50%;transform:translateX(-50%);font:clamp(60px,9vw,150px)/1 Yellowtail,cursive;color:#ffd6ea;text-shadow:0 0 8px #ff3d8b,0 0 22px #ff3d8b,0 0 60px #ff3d8b,0 0 120px #ff1d73;white-space:nowrap}
+#bg .neon2{position:absolute;top:44%;font:700 clamp(22px,2.6vw,40px)/1 "Barlow Condensed";letter-spacing:.06em;color:#dffbff;text-shadow:0 0 10px var(--cyan),0 0 34px var(--cyan)}
+#bg .racks{position:absolute;left:0;right:0;bottom:12%;height:30%;background:
+ repeating-linear-gradient(90deg,#c0392b 0 14px,#111 14px 16px,#f1c40f 16px 28px,#111 28px 30px,#2e86de 30px 46px,#111 46px 48px,#ecf0f1 48px 58px,#111 58px 60px,#27ae60 60px 76px,#111 76px 78px,#8e44ad 78px 92px,#111 92px 94px,#e67e22 94px 110px,#111 110px 112px);
+ -webkit-mask:repeating-linear-gradient(180deg,#000 0 22%,transparent 22% 25%);mask:repeating-linear-gradient(180deg,#000 0 22%,transparent 22% 25%);opacity:.55}
+#bg .floor{position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(#2b2733,#121017)}
+#bg .tv{position:absolute;right:6%;bottom:17%;width:13%;aspect-ratio:1.25;background:#222;border-radius:12px;padding:1.2%;box-shadow:0 0 60px 10px rgba(80,140,255,.35)}
+#bg .tv canvas{width:100%;height:100%;border-radius:18px/24px;display:block}
+#bg .standee{position:absolute;left:5%;bottom:11%;width:11%;aspect-ratio:.42;background:linear-gradient(160deg,#ffb347,#c0392b 55%,#2c1a3a);clip-path:polygon(38% 0,62% 0,66% 14%,82% 22%,90% 55%,78% 58%,72% 100%,28% 100%,22% 58%,10% 55%,18% 22%,34% 14%)}
+#bg .popcorn{position:absolute;left:19%;bottom:12%;width:7%;aspect-ratio:.7;background:linear-gradient(#fff6c8 0 30%,#d63031 30% 38%,#fff 38% 46%,#d63031 46% 54%,#fff 54% 62%,#d63031 62% 70%,#3a2a20 70%);border-radius:6px;box-shadow:0 0 50px rgba(255,220,120,.35)}
+#bgWrap{position:fixed;inset:0;overflow:hidden;filter:blur(2.2px) brightness(.8) saturate(1.06);display:none}
+#bgWrap img,#bgWrap video{position:absolute;max-width:none}
+#bgVid{opacity:0;transition:opacity .8s}
+body.live #bgVid{opacity:1}
+body.live #tvn,body.live #bgSigns{display:none}
+#xmas{position:absolute;pointer-events:none;display:none}body.live #xmas{display:block}
+#tvLive{position:absolute;display:none;pointer-events:none}body.live #tvLive{display:block}
+#tvn{position:absolute;border-radius:16%/20%;box-shadow:0 0 26px 6px rgba(190,215,255,.45)}
+#bgSigns b{position:absolute;transform:translate(-50%,-50%);font:clamp(12px,1.3vw,22px)/1 Anton,sans-serif;letter-spacing:.05em;padding:.35em .8em;border-radius:3px;color:#fff;white-space:nowrap;filter:blur(1.6px)}
+#bgSigns b::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:3em;background:#444}
+body.photo-bg #bg{display:none}body.photo-bg #bgWrap{display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(130% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.7) 100%)}
+</style>
+<div id="bg" aria-hidden="true">
+ <div class="wall"></div>
+ <div class="ceil"><i class="tube" style="left:8%"></i><i class="tube" style="left:41%"></i><i class="tube" style="left:74%"></i></div>
+ <div class="posters" id="wallPosters"></div>
+ <div class="neon2" style="left:9%">BE KIND · REWIND</div>
+ <div class="neon">Sunset Video</div>
+ <div class="neon2" style="right:8%">LOS ANGELES</div>
+ <div class="racks"></div>
+ <div class="floor"></div>
+ <div class="standee"></div>
+ <div class="popcorn"></div>
+ <div class="tv"><canvas id="tv" width="80" height="60"></canvas></div>
+</div>
+<div id="bgWrap" aria-hidden="true"><img id="bgPhoto" alt=""><video id="bgVid" muted loop playsinline preload="auto"></video><canvas id="tvn" width="72" height="54"></canvas><canvas id="tvLive" width="96" height="84"></canvas><canvas id="xmas" width="1280" height="704"></canvas><div id="bgSigns"></div></div>
+<div id="vig"></div>
+
+<!-- ===== THE AISLE: shelf units ===== -->
+<style>
+#scene{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(70px,15vh,150px) 0 120px}
+#track{width:max-content;transform:perspective(1500px) rotateY(13deg) scale(1.04);transform-origin:0 45%}
+@media(max-width:999px){#track{transform:none}}
+body.intro #track{filter:blur(14px)}
+#track{transition:filter 1.6s ease}
+.unit{flex:none;transition:filter .9s ease,transform .9s ease,opacity .9s;filter:blur(4px) brightness(.5) saturate(.8);transform:scale(.93) translateY(14px);transform-origin:50% 0}
+.unit.on{filter:none;transform:none}
+.sign{display:block;width:100%;margin:0;padding:22px 16px 18px;text-align:center;position:relative;border-radius:3px 3px 0 0;
+ background:radial-gradient(70% 140% at 50% 50%,rgba(40,120,255,.22),transparent 70%),linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.25)),var(--woodD);
+ box-shadow:inset 0 -6px 10px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.06);
+ font:400 clamp(30px,3.6vw,52px)/1 "Tilt Neon",system-ui,sans-serif;letter-spacing:.06em;color:#eaf6ff;
+ text-shadow:0 0 2px #fff,0 0 6px #7cc4ff,0 0 14px #2f8cff,0 0 28px #1a6bff,0 0 56px #1a5cff;animation:neonOn 1.6s steps(1) .3s both}
+@keyframes neonOn{0%{opacity:.15}8%{opacity:1}12%{opacity:.25}18%{opacity:1}22%{opacity:.5}26%,100%{opacity:1}}
+.sign::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:40px;background:radial-gradient(50% 50% at 50% 0,rgba(60,140,255,.35),transparent);pointer-events:none;z-index:1}
+
+.box{position:relative;padding:14px 14px 0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 6% 94%,rgba(0,0,0,.3)),var(--wood);box-shadow:0 40px 80px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.5)}
+.lip::before{content:"";position:absolute;left:4px;right:4px;bottom:100%;height:9px;background:linear-gradient(rgba(0,0,0,.55),rgba(255,230,200,.08)),var(--wood);transform:perspective(200px) rotateX(55deg);transform-origin:bottom}
+.slot .case{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 8px -4px rgba(0,0,0,.75)}
+.box::after{content:"";display:block;height:30px;margin:0 -14px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),var(--woodD)}
+.lip{height:22px;margin:0 -6px;position:relative;z-index:1;border-radius:1px;background:linear-gradient(rgba(255,235,210,.22),rgba(255,235,210,.04) 30%,rgba(0,0,0,.3)),var(--wood);border-top:1px solid rgba(255,225,190,.3);box-shadow:0 10px 14px rgba(0,0,0,.6),0 2px 0 rgba(0,0,0,.5)}
+
+</style>
+<main id="scene">
+ <div id="track"></div>
+</main>
+
+<!-- ===== VHS clamshell cases and spines ===== -->
+<style>
+.case{container-type:inline-size;position:relative;width:var(--caseW);aspect-ratio:300/520;background:linear-gradient(150deg,#e0303a,#a3151e 45%,#6a0b12);border-radius:4%/2.4%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 14px rgba(0,0,0,.55)}
+.sl{position:absolute;inset:4cqw 4.5cqw;display:flex;flex-direction:column;background:#000;overflow:hidden}
+.sl img{width:100%;display:block}
+.tb,.bb{flex:1;display:flex;align-items:center;justify-content:center;font:600 5.2cqw/1 "Barlow Condensed";letter-spacing:.12em;color:#bbb;white-space:nowrap;position:relative}
+.bb{color:#888}
+.gl{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.22) 0 9%,rgba(255,255,255,.05) 22%,transparent 34% 68%,rgba(255,255,255,.09) 82%,transparent 92%);box-shadow:inset 0 0 0 1.5cqw rgba(255,255,255,.05),inset 0 0 3cqw rgba(255,255,255,.08)}
+.stk{position:absolute;font:700 4.4cqw/1 "Barlow Condensed";letter-spacing:.04em;padding:1.6cqw 2.4cqw;transform:rotate(-6deg);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.stk.club{top:2cqw;right:4cqw;width:17cqw;height:17cqw;border-radius:50%;background:#e8e2d8;color:#c0262d;display:grid;place-items:center;padding:0;font-size:3.2cqw;line-height:.95;text-align:center;transform:rotate(12deg)}
+.stk.pick{top:30%;left:-1cqw;background:#ffd31a;color:#111}
+.stk.price{bottom:3cqw;left:5cqw;background:#ff7a1a;color:#111}
+.stk.newr{top:30%;right:-1cqw;background:#33d17a;color:#08210f;transform:rotate(7deg)}
+.tapes{perspective:640px;display:grid;grid-template-columns:repeat(var(--cols),var(--caseW));gap:0 var(--gap);align-items:end;padding:16px 10px 0;
+ background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.3) 28%,rgba(0,0,0,.42)),var(--woodD);box-shadow:inset 8px 0 12px rgba(0,0,0,.6),inset -8px 0 12px rgba(0,0,0,.6)}
+.slot{position:relative;border:0;padding:0;background:none;transition:transform .2s}
+.slot{transform-style:preserve-3d}
+.slot .case{transition:transform .35s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(7deg)}
+.sd{position:absolute;display:block;pointer-events:none}
+.sd.l,.sd.r{top:0;width:22cqw;height:100%}
+.sd.l{left:0;transform-origin:0 50%;transform:rotateY(90deg);background-size:900% 100%;background-position:3% 0;border:1.6cqw solid #a3151e;filter:brightness(.62) saturate(1.1);box-shadow:inset 0 0 0 1.2cqw rgba(255,255,255,.08),inset 3cqw 0 3cqw rgba(0,0,0,.55)}
+.sd.r{right:0;transform-origin:100% 50%;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#8e121b 0 2.5cqw,#b81d27 2.5cqw 3.4cqw),#8e121b;box-shadow:inset 0 0 0 1cqw rgba(255,255,255,.1),inset -2cqw 0 3cqw rgba(255,255,255,.08)}
+.sd.t,.sd.b{left:0;width:100%;height:22cqw;background:linear-gradient(90deg,#6d0b12,#c42530 50%,#6d0b12)}
+.sd.t{top:0;transform-origin:50% 0;transform:rotateX(-90deg);filter:brightness(1.4)}
+.sd.b{bottom:0;transform-origin:50% 100%;transform:rotateX(90deg)}
+.unit.on .slot:hover .case{transform:rotateX(1deg) translateY(-6px) translateZ(10px)}
+.slot.gone .case{visibility:hidden}
+.slot.gone::after{content:"";position:absolute;inset:auto 6% 0;height:70%;background:linear-gradient(transparent,rgba(0,0,0,.55));border-radius:4px}
+
+
+.spines{display:flex;gap:2px;height:var(--caseH);align-items:flex-end;overflow:hidden}
+.sp{flex:none;height:96%;width:calc(var(--caseH)*.135);border:0;padding:0;border-radius:2px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:calc(var(--caseH)*.07);line-height:1;white-space:nowrap;overflow:hidden;box-shadow:inset 2px 0 2px rgba(255,255,255,.15),inset -3px 0 4px rgba(0,0,0,.4)}
+.sp i{font-style:normal;font-size:.62em;opacity:.8;font-family:"Barlow Condensed"}
+.sp.lean{transform:rotate(-2.5deg);transform-origin:50% 100%}
+.unit.on .sp:hover{filter:brightness(1.25)}
+.sp.nope{animation:nope .4s}
+@keyframes nope{25%{translate:0 -6px}50%{translate:0 0}75%{translate:0 -3px}}
+</style>
+
+<!-- ===== THE HAND: inspect layer ===== -->
+<style>
+#pov{position:fixed;inset:0;z-index:1;background:transparent;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+body.pov #pov{opacity:1}
+#scene{z-index:2}
+.flyer{position:fixed;left:0;top:0;z-index:3;transform-origin:0 0;pointer-events:none;will-change:transform}
+.flyer .case{transform:none!important}
+body.pov:not(.pov-side) #scene{opacity:0;transition:opacity .45s}
+body.hand #povc{filter:blur(10px) brightness(.45)}
+#povc{transition:filter .5s}
+body.pov.far #scene{filter:blur(3.5px) brightness(.62)}
+body.pov-side #hud{left:56%}
+body.pov.far #hud,body.pov #hud{z-index:6}
+#povc{position:absolute}
+#povc.feather{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(transparent,#000 14%);mask-composite:intersect}
+body.pov.idle #povc{animation:breath 7s ease-in-out infinite}
+@keyframes breath{50%{scale:1.012}}
+#veil{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .7s;background:radial-gradient(70% 70% at 47% 47%,rgba(10,6,16,.35),rgba(5,3,8,.82));}
+body.inspect #veil{opacity:1;pointer-events:auto}
+#scene,#bgWrap>img{transition:filter .9s ease}
+body.inspect:not(.pov) #scene{filter:blur(6px) brightness(.75)}
+#held .arc{will-change:transform}
+#held{position:fixed;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none;visibility:hidden;perspective:1400px;z-index:5}
+#held.show{visibility:visible}
+#held .tilt{transition:transform .35s ease-out;transform-style:preserve-3d;transform-origin:150px 260px}
+#held .tilt.zoom{transform:scale(1.6)!important;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+#held .sway{position:relative;width:300px;height:520px}
+body.idle #held .sway{animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(-4px,3px) rotate(-1.4deg)}65%{transform:translate(3px,-3px) rotate(1deg)}}
+#held svg{position:absolute;left:0;top:0;width:700px;height:900px;overflow:visible}
+#held .hb{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+#held .th{transform-origin:332px 436px;transition:transform .18s ease-out;filter:drop-shadow(-5px 7px 6px rgba(0,0,0,.45))}
+#held .th.open{transform:rotate(-14deg)}
+#held .hand{transform-origin:332px 436px}
+#held .bigcase{position:absolute;left:0;top:0;--caseW:300px}
+#held .bigcase.off{opacity:0}
+#held canvas.photo{display:block}
+#held.photo .sway{width:auto;height:auto}
+#held.photo .tilt{transform-origin:50% 50%}
+#hud{position:fixed;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s .3s;z-index:6;padding:0 16px;text-align:center}
+body.inspect.idle #hud{opacity:1;pointer-events:auto}
+#hud h2{margin:0;font:clamp(22px,3vw,34px)/1.05 Anton,sans-serif;letter-spacing:.03em;text-shadow:0 2px 12px #000}
+#hud p{margin:0;font-size:15px;color:#cfc6d8}
+#hud .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,10,22,.75);font-weight:600;font-size:17px;letter-spacing:.03em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pill.hot{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 22px rgba(255,61,139,.55)}
+</style>
+<div id="veil"></div>
+<div id="pov" aria-hidden="true"><canvas id="povc" width="960" height="528"></canvas></div>
+<div id="held" aria-hidden="true"><div class="arc"><div class="tilt"><div class="sway" id="sway"></div></div></div></div>
+<div id="hud" role="dialog" aria-label="Tape in hand">
+ <div class="btns">
+  <button class="pill" id="prevT" aria-label="Previous tape">‹ Prev</button>
+  <button class="pill" id="flipT">Turn over</button>
+  <button class="pill hot" id="putBack">Put it back</button>
+  <button class="pill" id="nextT" aria-label="Next tape">Next ›</button>
+ </div>
+</div>
+
+<!-- ===== CONTROLS ===== -->
+<style>
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(5,3,9,.9) 40%);z-index:3;transition:opacity .4s}
+body.inspect #nav{opacity:0;pointer-events:none}
+
+#knob{flex:none;width:36px;height:36px;border-radius:50%;position:relative;cursor:grab;touch-action:none;opacity:.55;transition:opacity .3s;
+ background:radial-gradient(circle at 38% 30%,#55555c,#18181c 68%);border:2px solid #2b2b31;box-shadow:0 2px 6px rgba(0,0,0,.7),inset 0 1px 1px rgba(255,255,255,.22)}
+#knob:hover,#knob:focus-visible,#knob.drag{opacity:1}
+#knob:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#knob i{position:absolute;left:50%;top:3px;width:3px;height:10px;margin-left:-1.5px;border-radius:2px;background:#ffc94a;box-shadow:0 0 5px #ffb020}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:#f4efe3;color:#1c1a17;font:15px/1.3 "Special Elite",monospace;padding:10px 16px;border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .35s;z-index:9;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#studio{position:fixed;inset:0;z-index:10;display:none;place-items:center;background:rgba(0,0,0,.6);padding:16px}
+#studio.on{display:grid}
+#studio .pane{width:min(720px,100%);max-height:88vh;overflow:auto;background:#151019;border:1px solid #33283d;border-radius:12px;padding:20px 22px;box-shadow:0 20px 80px #000}
+#studio h3{margin:0 0 4px;font:26px/1.1 Anton,sans-serif;letter-spacing:.03em}
+#studio h4{margin:18px 0 6px;font-size:19px;color:var(--cyan)}
+#studio p{margin:4px 0;color:#cfc6d8}
+#studio .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#studio label.ic{display:inline-flex;align-items:center;cursor:pointer}
+#studio input[type=file]{display:none}
+#studio pre{white-space:pre-wrap;background:#0b080e;border:1px solid #2a2131;border-radius:8px;padding:12px;font:13.5px/1.45 ui-monospace,Menlo,monospace;color:#e9e2f0;margin:6px 0}
+#studio .st{font-size:15px;color:var(--gold)}
+#handSlots>div{border-top:1px solid #2a2131;padding-top:10px;margin-top:12px}
+#handSlots b{font-size:18px}
+</style>
+<nav id="nav">
+ <div style="flex:1"></div>
+ <button class="ic" id="snd" aria-pressed="true">Sound on</button>
+</nav>
+<div id="toast" role="status"></div>
+<div id="studio" role="dialog" aria-label="Studio">
+ <div class="pane">
+  <h3>Studio</h3>
+  <p>Swap in photoreal plates made in Gemini. Loaded images stay in this browser only.</p>
+
+  <h4>1 · Background plate</h4>
+  <p>The store photo behind the shelf. The default one has the TV playing static.</p>
+  <div class="row"><label class="ic">Load a different store<input type="file" id="fBg" accept="image/*"></label><button class="ic" id="xBg">Back to the default store</button><span class="st" id="sBg"></span></div>
+  <pre id="pBg"></pre><button class="ic" data-copy="pBg">Copy prompt</button>
+
+  <h4>2 · Hand photos (green screen)</h4>
+  <p>Six people take turns picking up tapes. Make each hand in Gemini and load it in its slot: the app keys out the green and the blue and slides each poster into the window. Any hand without a photo keeps its built-in drawing.</p>
+  <div id="handSlots"></div>
+  <div class="row" style="margin-top:20px"><button class="pill hot" id="closeStudio">Back to the store</button></div>
+ </div>
+</div>
+
+<script>
+{
+/* ---------- data ---------- */
+const NICO=[
+ ['wind','The Wind'],['noon','Nightmare at Noon'],['bloodstone','Bloodstone'],['glitch','Glitch!'],
+ ['grandma',"Grandma's House"],['darkroom','Darkroom'],['hired','Hired to Kill'],['cold1','In the Cold of the Night'],
+ ['naked','The Naked Truth'],['com','.com for Murder'],['terminal','Terminal Exposure'],['grandmother',"Grandmother's House"],
+ ['cold2','In the Cold of the Night'],['time','The Time Traveller'],['island','Island of Death'],['bloodtide','Blood Tide'],
+ ['blind','Blind Date'],['sky','Sky High'],['zero','The Zero Boys'],['tycoon','The Greek Tycoon'],
+ ['blue','Death Has Blue Eyes'],['double','Double Exposure'],['ninja','Ninja Academy'],['mykonos','Mykonos: The Soul of an Island']
+].map(([k,t],i)=>({k,t,src:'p/'+k+'.jpg',n:String(i+1).padStart(3,'0')}));
+const CATS=[
+ {id:'action',name:'ACTION',c:'#ff4a3d',t:['Steel Harbor','Red Canyon Run','Final Payload','Concrete Thunder','Desert Hawk II','Knuckle Point','Overdrive City','Blackout Protocol','Rogue Engine','Iron Coast','Detonator Joe','Freeway Kill','Shotgun Sunrise','Cobra Unit 7']},
+ {id:'horror',name:'HORROR',c:'#3dff8a',t:['The Cellar Hymn','Pumpkin Hollow','Night of the Moth','Bone Orchard','Teeth in the Attic','Motel Saint Agnes','The Drowning Room','Shriek Lake','Scarecrow Sunday','It Crawls at Dusk','Cadaver Prom','The Lantern Man','Grave Shift','Mother Wolf']},
+ {id:'nico',name:'NICO MASTORAKIS',c:'#ffc94a'},
+ {id:'comedy',name:'COMEDY',c:'#ffe23d',t:['Burger Wars','My Uncle the Alien','Spring Break Fiasco','Two Dads Too Many','Casino Goofs','Weekend at the Mall','Pizza Patrol','Surf Nerds','The Wrong Limo','Grandpa Goes West','Summer Camp Chaos','Mr. Fixit','Tuxedo Trouble','Bowling Kings']},
+ {id:'scifi',name:'SCI-FI',c:'#38e6ff',t:['Orbit 9','Neon Android','The Chrome Frontier','Starfall Colony','Time Breach','Laser Highway','Mutant Moon','Cyber Nomad','Planet of Glass','Quantum Drifter','Robo Sheriff','The Signal','Zero Gravity Girls','Delta Pulse']},
+ {id:'drama',name:'DRAMA',c:'#b77bff',t:['Letters from Malibu','The Long Winter','Silent Harbor','A Quiet Kind of Love','Ashes of August','The Violinist','Paper Wings','Sunday Nights','Blue Diner','Second Chances','Harvest Moon Road','The Lighthouse Keeper','Waiting for June','Small Town Saints']}
+];
+const SPINE_COL=[['#c0262d','#fff'],['#111','#ffd31a'],['#f4efe3','#c0262d'],['#1e4fd6','#fff'],['#0f7a3d','#f4efe3'],['#ff7a1a','#111'],['#5b2a86','#ffd6ea'],['#e9e9e9','#111'],['#222','#38e6ff'],['#7a1010','#f4efe3'],['#ffd31a','#111'],['#18324f','#ffc94a']];
+const SPINE_FONT=['Anton','"Barlow Condensed"','"Special Elite"','Anton','Yellowtail'];
+const RENT=['Out on rental. Back Tuesday.','All copies rented. Try the Nico Mastorakis wall.','This one is overdue. Again.','Reserved for a regular. Sorry, kid.'];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const caseHTML=(tp,i)=>`<div class="case"><div class="sl"><b class="tb">HI-FI STEREO</b><img src="${tp.src}" alt="" draggable="false"><b class="bb">${i%5==2?'':'VIDEOCASSETTE'}</b></div><i class="gl"></i><i class="sd l" style="background-image:linear-gradient(90deg,rgba(255,255,255,.18),rgba(0,0,0,.35)),url(${tp.src})"></i><i class="sd r"></i><i class="sd t"></i><i class="sd b"></i><i class="stk club">SUNSET<br>VIDEO</i>${i%7==3?'<i class="stk pick">STAFF PICK</i>':''}${i%6==1?'<i class="stk newr">NEW!</i>':''}${i%5==2?'<i class="stk price">2 NIGHTS $2.99</i>':''}</div>`;
+
+/* ---------- build the store ---------- */
+$('#wallPosters').innerHTML=['wind','glitch','zero','sky','tycoon','blue','ninja','noon','time','bloodstone'].map(k=>`<img src="p/${k}.jpg" alt="">`).join('');
+let cols=8;
+function buildNico(){
+ let h='';
+ for(let r=0;r<NICO.length;r+=cols){
+  const row=NICO.slice(r,r+cols);
+  h+=`<div class="tapes">${row.map((tp,j)=>`<button class="slot" data-i="${r+j}" aria-label="${esc(tp.t)}">${caseHTML(tp,r+j)}</button>`).join('')}</div><div class="lip"></div>`;
+ }
+ return h;
+}
+function build(){
+ $('#track').innerHTML=`<section class="unit on" style="--c:#ffc94a"><div class="sign" role="heading" aria-level="1">Nico Mastorakis</div><div class="box">${buildNico()}</div></section>`;
+}
+function layout(){
+ const W=innerWidth,H=innerHeight,wide=W>=1000;
+ const n=W>=1150?8:W>=780?6:W>=520?4:3;
+ const unitW=wide?Math.min(920,W*.56):Math.min(1120,W*.94),gap=Math.max(8,unitW*.014);
+ let cw=(unitW-24-gap*(n-1))/n;
+ const rows=Math.ceil(NICO.length/n),maxH=(H*.8-120)/rows-36;
+ if(n>=6)cw=Math.min(cw,maxH*300/520);
+ const real=cw*n+gap*(n-1)+24;
+ document.documentElement.style.setProperty('--caseW',cw+'px');
+ document.documentElement.style.setProperty('--caseH',(cw*520/300)+'px');
+ document.documentElement.style.setProperty('--gap',gap+'px');
+ document.documentElement.style.setProperty('--cols',n);
+ $('#track').style.marginLeft=(wide?Math.max(14,W*.022):(W-real)/2)+'px';
+ if(n!==cols||!$('#track').children.length){cols=n;build()}
+ placeBg();eye();
+}
+/* the store photo: cover-fit, with the TV screen and category signs pinned to it */
+const BG={w:1920,h:1080,tv:[.759,.4127,.0609,.0966],signs:[['ACTION',.13,.37,'#c0262d'],['HORROR',.36,.355,'#0f7a3d'],['COMEDY',.5,.355,'#d4a800'],['SCI-FI',.6,.36,'#1e4fd6'],['NEW RELEASES',.9,.39,'#c2185b'],['DRAMA',.77,.335,'#5b2a86']]};
+$('#bgSigns').innerHTML=BG.signs.map(([t,,,c])=>`<b style="background:${c}">${t}</b>`).join('');
+function eye(){$$('.tapes').forEach(t=>{const r=t.getBoundingClientRect();t.style.perspectiveOrigin=`${innerWidth*.5-r.left}px ${innerHeight*.42-r.top}px`})}
+$('#scene').addEventListener('scroll',eye,{passive:true});
+/* the TV in the store video: its own static was soft and drifting, so every frame the screen pixels are replaced with fresh, fine snow; the robot's hand passing in front stays untouched */
+const TVR={x:964,y:282,w:96,h:84};
+{const c=$('#tvLive'),x=c.getContext('2d',{willReadFrequently:true}),v=$('#bgVid'),W=TVR.w,H=TVR.h;
+ const inScreen=new Uint8Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const X=TVR.x+i,Y=TVR.y+j,dx=Math.max(978-X,0,X-1049),dy=Math.max(294-Y,0,Y-357);inScreen[j*W+i]=(dx*dx+dy*dy)<=(dx&&dy?16:0)||(!dx&&!dy)?1:0}
+ let last=0,roll=0;
+ const tick=t=>{requestAnimationFrame(tick);
+  if(!document.body.classList.contains('live')||v.readyState<2||t-last<40)return;last=t;roll=(roll+1.3)%H;
+  x.drawImage(v,TVR.x,TVR.y,W,H,0,0,W,H);const im=x.getImageData(0,0,W,H),d=im.data;
+  for(let k=0,p=0;p<W*H;p++,k+=4){
+   if(!inScreen[p]){d[k+3]=0;continue}
+   const r=d[k],b=d[k+2];if(!(b>130&&b-r>20)){d[k+3]=0;continue}
+   const row=(p/W)|0,bar=Math.abs(row-roll)<5?22:0,n=Math.random()*150+60+bar;
+   d[k]=n*.86;d[k+1]=n*.95;d[k+2]=Math.min(255,n*1.02+18);d[k+3]=255;
+  }
+  x.putImageData(im,0,0);};
+ requestAnimationFrame(tick);}
+/* ---------- a little Christmas in the store: fairy lights strung along the walls and a few baubles hanging from the ceiling, kept soft ---------- */
+{const c=$('#xmas'),x=c.getContext('2d'),COL=['#ff3b30','#ffd34d','#3ddc84','#4aa3ff','#ff8a3d'];
+ const strands=[[[150,262],[330,262],14],[[322,158],[700,160],16],[[700,160],[1000,170],12],[[1000,178],[1270,95],14],[[8,70],[310,190],14],[[1050,236],[1270,226],10]];
+ const bulbs=[];strands.forEach(([a,b,sag])=>{const n=Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/15);
+  for(let k=0;k<=n;k++){const t=k/n;bulbs.push({x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t+Math.sin(Math.PI*t)*sag,c:COL[(k+bulbs.length)%5],ph:Math.random()*6.3,sp:.6+Math.random()*1.2})}});
+ const baubles=[[520,96,'#c8202b',7],[600,88,'#d4a62a',6],[760,104,'#1f7a4a',7],[930,92,'#c8202b',6],[420,110,'#d4a62a',5]].map(([bx,len,col,r])=>({bx,len,col,r,ph:Math.random()*6}));
+ let last=0;
+ const draw=t=>{requestAnimationFrame(draw);if(!document.body.classList.contains('live')||t-last<60)return;last=t;
+  x.clearRect(0,0,1280,704);
+  /* wires */
+  x.strokeStyle='rgba(30,40,30,.55)';x.lineWidth=1;
+  strands.forEach(([a,b,sag])=>{x.beginPath();for(let k=0;k<=30;k++){const q=k/30,px=a[0]+(b[0]-a[0])*q,py=a[1]+(b[1]-a[1])*q+Math.sin(Math.PI*q)*sag;k?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()});
+  /* bulbs, each twinkling at its own pace */
+  for(const b of bulbs){const lv=.55+.45*Math.sin(t/1000*b.sp+b.ph);
+   x.globalAlpha=.22*lv;x.fillStyle=b.c;x.beginPath();x.arc(b.x,b.y+2,6,0,7);x.fill();
+   x.globalAlpha=.55+.4*lv;x.beginPath();x.arc(b.x,b.y+2,1.9,0,7);x.fill()}
+  x.globalAlpha=1;
+  /* baubles, swaying a touch in the air-con */
+  for(const o of baubles){const sw=Math.sin(t/1700+o.ph)*.05,ex=o.bx+Math.sin(sw)*o.len,ey=Math.cos(sw)*o.len;
+   x.strokeStyle='rgba(220,220,220,.35)';x.beginPath();x.moveTo(o.bx,0);x.lineTo(ex,ey);x.stroke();
+   const g=x.createRadialGradient(ex-o.r*.35,ey+o.r*.65,o.r*.1,ex,ey+o.r,o.r*1.1);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.25,o.col);g.addColorStop(1,'rgba(0,0,0,.85)');
+   x.globalAlpha=.8;x.fillStyle=g;x.beginPath();x.arc(ex,ey+o.r,o.r,0,7);x.fill();x.fillStyle='#bba36a';x.fillRect(ex-1.5,ey-1,3,2.5);x.globalAlpha=1}
+ };requestAnimationFrame(draw);}
+function placeBg(){
+ {const v=$('#bgVid'),W=innerWidth,H=innerHeight,iw=1280,ih=704,s=Math.max(W/iw,H/ih)*1.03,w=iw*s,h=ih*s;Object.assign(v.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px'});Object.assign($('#xmas').style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)/2+'px'});Object.assign($('#tvLive').style,{left:(W-w)/2+TVR.x*s+'px',top:(H-h)/2+TVR.y*s+'px',width:TVR.w*s+'px',height:TVR.h*s+'px'})}
+ const W=innerWidth,H=innerHeight,im=$('#bgPhoto'),iw=im.naturalWidth||BG.w,ih=im.naturalHeight||BG.h,s=Math.max(W/iw,H/ih)*1.03,w=iw*s,h=ih*s,l=(W-w)/2,t=(H-h)/2;
+ Object.assign(im.style,{width:w+'px',height:h+'px',left:l+'px',top:t+'px'});
+ const [a,b,c,d]=BG.tv,tv=$('#tvn'),def=!im.dataset.custom;
+ tv.style.display=def?'block':'none';
+ Object.assign(tv.style,{left:l+a*w+'px',top:t+b*h+'px',width:c*w+'px',height:d*h+'px'});
+ $$('#bgSigns b').forEach((e,i)=>{const[,x,y]=BG.signs[i];e.style.display=def?'':'none';e.style.left=l+x*w+'px';e.style.top=t+y*h+'px'});
+}
+$('#track').addEventListener('click',e=>{
+ if(busy)return;
+ const s=e.target.closest('.slot');
+ /* while a tape is in your hand: clicking another tape swaps to it, clicking anything else on the shelf puts the tape back */
+ if(inspecting>=0){const j=s?+s.dataset.i:-1;j>=0&&j!==inspecting?handSwap(j):putBack();return}
+ if(s)grab(+s.dataset.i);
+});
+
+/* ---------- the hand ---------- */
+const HANDS=[
+ {id:'man',name:'Grown man',skin:['#f0c2a4','#d79a7b','#a4613f'],nail:['#e6b3a3','#f7dcd2','#cf9686'],sc:1,sleeve:'leather',who:"a grown man's, about 40,",det:'Broad hand, natural knuckle creases, short clean nails. The wrist and forearm enter from the bottom-right in the cuff of a worn black leather jacket.'},
+ {id:'teengirl',name:'Teenage girl',skin:['#c99474','#a8704f','#734428'],nail:['#5b3290','#b48ce8','#5b3290'],polish:1,sc:.86,sleeve:'windbreaker',acc:'scrunchie',who:"a teenage girl's, about 15,",det:'Small hand, chipped purple nail polish, a pink fabric scrunchie and woven friendship bracelets on the wrist. The forearm enters from the bottom-right in the cuff of a purple-and-white early-90s windbreaker.'},
+ {id:'woman',name:'Woman',skin:['#f6d0b8','#e2ab90','#b47557'],nail:['#7d0a1a','#e0263f','#7d0a1a'],polish:1,sc:.9,sleeve:'blazer',acc:'bracelet',who:"a woman's, about 35,",det:'Slim fingers, glossy red nail polish, two thin gold bangles on the wrist. The forearm enters from the bottom-right in the cuff of a fuchsia early-90s blazer with a gold button.'},
+ {id:'teenboy',name:'Teenage boy',skin:['#f4cdb2','#dea485','#ad6d4f'],nail:['#e8b8a8','#f9e0d6','#d29b8a'],sc:.88,sleeve:'flannel',acc:'watch',who:"a teenage boy's, about 14,",det:'Small, slightly bony hand, short bitten nails, a black digital wristwatch. The forearm enters from the bottom-right in the cuff of a red-and-black flannel shirt.'},
+ {id:'young',name:'Young woman',skin:['#8f5b3e','#6e4129','#472514'],nail:['#000','#555','#000'],polish:1,sc:.9,sleeve:'sweater',acc:'rings',who:"a young woman's, about 22,",det:'Dark brown skin, black nail polish, chunky silver rings. The forearm enters from the bottom-right in the ribbed cuff of an oversized mustard knit sweater.'},
+ {id:'older',name:'Older man',skin:['#e7b99c','#c98f72','#93573d'],nail:['#dcb3a5','#efd3c7','#bf9283'],sc:1.02,sleeve:'cardigan',acc:'ring',old:1,who:"an older man's, about 65,",det:'Weathered skin with fine wrinkles and a few age spots, a plain gold wedding ring, clean short nails. The forearm enters from the bottom-right in the ribbed cuff of a grey wool cardigan.'}
+];
+const g3=(a,b,c)=>`<linearGradient id="gS" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+const KNIT=`<pattern id="pT" width="10" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0,0 L5,6 L10,0 M0,6 L5,12 L10,6" stroke="#000" stroke-opacity=".2" fill="none" stroke-width="1.5"/></pattern>`;
+const SLEEVES={
+ leather:{defs:g3('#4a4a50','#1c1c20','#060607'),band:'#0c0c0e',stitch:'#6a6a70',extra:'<path d="M392,700 C420,760 440,820 452,900" stroke="#fff" stroke-opacity=".13" stroke-width="12" fill="none"/>'},
+ blazer:{defs:g3('#e23a80','#a3114e','#5e0730'),band:'#7d0b3d',stitch:'#ff9cc6',extra:'<circle cx="468" cy="662" r="7" fill="#d9b44a" stroke="#8a6a1c" stroke-width="1.5"/>'},
+ windbreaker:{defs:g3('#a35cc6','#6c2d8c','#3c1450'),band:'#3f1656',rib:1,extra:'<path d="M352,742 C420,726 480,714 540,702 L548,732 C486,744 424,758 356,774 Z" fill="#fff" opacity=".88"/><path d="M357,782 C424,766 486,754 552,742 L556,756 C490,768 428,782 359,796Z" fill="#ff5fa2"/>'},
+ flannel:{defs:`<pattern id="pT" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="46" height="46" fill="#b3202a"/><rect width="46" height="15" fill="#160606" opacity=".62"/><rect width="15" height="46" fill="#160606" opacity=".62"/><rect y="30" width="46" height="2" fill="#f2d9a0" opacity=".45"/><rect x="30" width="2" height="46" fill="#f2d9a0" opacity=".45"/></pattern>`,base:'url(#pT)',band:'#5c0d12',stitch:'#f2d9a0',extra:''},
+ cardigan:{defs:g3('#a29d97','#7b7670','#3f3b37')+KNIT,tex:1,band:'#5f5a55',rib:1,extra:'<circle cx="492" cy="720" r="9" fill="#3b2a1d"/>'},
+ sweater:{defs:g3('#e0ab3e','#b8841f','#6e4b0c')+KNIT,tex:1,band:'#9c6e16',rib:1,extra:''}
+};
+const SK=v=>`<filter id="skin" x="-.2" y="-.2" width="1.4" height="1.4"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .42 0 0 0 0 .22 0 0 0 0 .15 0 0 0 ${v.old?.3:.2} 0" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>`;
+const SC=v=>`translate(332 436) scale(${v.sc}) translate(-332 -436)`;
+const BODY='M300,320 C314,314 332,312 346,318 C356,322 362,330 364,338 C392,350 418,382 436,424 C452,462 462,500 470,540 L500,900 L360,900 L366,660 C364,620 356,586 340,556 C328,532 318,508 312,488 C308,478 304,472 300,470 Z';
+const SLV='M340,660 C380,650 430,640 484,628 L570,900 L300,900 Z',CUFF='M340,660 C380,650 430,640 484,628 L492,664 C440,676 388,688 344,698 Z';
+function handBack(v){
+ const s=SLEEVES[v.sleeve],[l,m,d]=v.skin;
+ const acc={
+  bracelet:'<path d="M368,646 C404,637 444,628 478,620" stroke="#e6c45a" stroke-width="5" fill="none"/><path d="M369,633 C404,624 442,615 474,607" stroke="#c9a23a" stroke-width="4" fill="none"/>',
+  scrunchie:'<path d="M360,650 C404,638 446,628 486,618" stroke="#ff6fae" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M360,650 C404,638 446,628 486,618" stroke="#c23f7d" stroke-width="20" stroke-dasharray="3 9" fill="none" opacity=".55"/><path d="M366,628 C404,619 440,611 472,603" stroke="#2fbf71" stroke-width="4" fill="none"/><path d="M366,622 C404,613 440,605 472,597" stroke="#ffd31a" stroke-width="3" fill="none"/>',
+  watch:'<path d="M362,648 C404,637 446,627 482,619" stroke="#151515" stroke-width="22" fill="none"/><g transform="translate(420 628) rotate(-13)"><rect x="-26" y="-18" width="52" height="36" rx="5" fill="#2a2a2a" stroke="#555"/><rect x="-17" y="-10" width="34" height="20" fill="#a8b98a"/><text x="0" y="5" font-size="13" text-anchor="middle" font-family="monospace" fill="#2c3320">12:08</text></g>',
+  ring:'<rect x="314" y="319" width="9" height="27" rx="2" fill="#d9b44a" stroke="#8a6a1c" stroke-width="1"/>',
+  rings:'<rect x="313" y="319" width="11" height="27" rx="2" fill="#cfd3d8" stroke="#7d8288" stroke-width="1"/><path d="M368,646 C404,637 444,628 478,620" stroke="#cfd3d8" stroke-width="4" fill="none"/>'
+ }[v.acc]||'';
+ const old=v.old?'<g fill="#8d4f37" opacity=".28"><circle cx="390" cy="420" r="4"/><circle cx="412" cy="470" r="3"/><circle cx="372" cy="452" r="2.5"/><circle cx="430" cy="520" r="3.5"/></g><g fill="none" stroke="#8d4f37" stroke-opacity=".25" stroke-width="1.3"><path d="M350,330 C362,336 372,346 378,358"/><path d="M360,380 C380,398 396,420 408,450"/><path d="M372,500 C390,520 400,546 404,572"/></g>':'';
+ return `<svg class="hb hand" viewBox="0 0 700 900"><defs>
+<linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+<radialGradient id="gPh" cx=".32" cy=".28" r=".45"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gAO" x1="0" y1="0" x2="1" y2=".3"><stop offset=".55" stop-color="#3a1a0c" stop-opacity="0"/><stop offset="1" stop-color="#3a1a0c" stop-opacity=".45"/></linearGradient>
+<linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="gShade" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+${SK(v)}${s.defs}</defs><g transform="${SC(v)}">
+<g filter="url(#skin)"><path d="${BODY.replace('M300,320','M240,322 L300,320').replace('300,470 Z','300,470 L240,470 Z')}" fill="url(#gP)"/><path d="${BODY}" fill="url(#gPh)"/><path d="${BODY}" fill="url(#gAO)"/></g>
+<g fill="none" stroke="#5a2a18" stroke-linecap="round"><path d="M300,346 C316,349 334,349 354,343" stroke-opacity=".45" stroke-width="2"/><path d="M300,380 C306,379 311,381 316,385" stroke-opacity=".45" stroke-width="2"/><path d="M300,412 C306,412 311,414 316,418" stroke-opacity=".4" stroke-width="2"/><path d="M300,444 C305,444 310,447 314,451" stroke-opacity=".35" stroke-width="1.8"/><path d="M340,356 C366,374 388,404 400,444" stroke-opacity=".2" stroke-width="1.8"/><path d="M330,470 C346,490 356,516 360,546" stroke-opacity=".2" stroke-width="1.6"/></g>
+${old}<rect x="300" y="310" width="30" height="165" fill="url(#gEdge)"/>${acc}
+<path d="${SLV}" fill="${s.base||'url(#gS)'}"/>${s.tex?`<path d="${SLV}" fill="url(#pT)"/>`:''}<path d="${SLV}" fill="url(#gShade)"/>${s.extra}
+<path d="${CUFF}" fill="${s.band}"/>${s.rib?`<path d="${CUFF}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="3" stroke-dasharray="2 5"/>`:''}
+${s.stitch?`<path d="M346,690 C392,679 440,668 490,656" stroke="${s.stitch}" stroke-width="2" stroke-dasharray="7 5" fill="none" opacity=".85"/><path d="M342,668 C388,657 436,646 486,636" stroke="${s.stitch}" stroke-width="2" stroke-dasharray="7 5" fill="none" opacity=".7"/>`:''}
+</g></svg>`;
+}
+function handThumb(v){
+ const [l,m,d]=v.skin,[n1,n2,n3]=v.nail;
+ return `<svg class="th hand open" viewBox="0 0 700 900"><defs>
+<linearGradient id="gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d}"/><stop offset=".33" stop-color="${l}"/><stop offset=".62" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n1}"/><stop offset=".4" stop-color="${n2}"/><stop offset="1" stop-color="${n3}"/></linearGradient>
+${SK(v).replace('id="skin"','id="skin2"')}</defs><g transform="${SC(v)}"><g transform="translate(332,436) rotate(41.6)" filter="url(#skin2)">
+<path d="M34,-38 C-20,-35 -80,-29 -112,-21 C-137,-15 -143,16 -114,23 C-82,30 -24,36 34,42 Z" fill="url(#gT)"/>
+<path d="M-60,-16 Q-65,0 -60,15 M-52,-18 Q-58,0 -53,17 M-68,-14 Q-71,0 -67,13${v.old?' M-46,-19 Q-51,0 -46,18 M-74,-13 Q-77,0 -73,12':''}" stroke="#5a2a18" stroke-opacity="${v.old?.45:.3}" stroke-width="1.6" fill="none"/>
+${v.acc=='rings'?'<rect x="-40" y="-36" width="12" height="74" rx="3" fill="#cfd3d8" stroke="#7d8288"/>':''}
+<path d="M-90,-15 L-116,-15 Q-135,-13 -135,0 Q-135,13 -116,15 L-90,15 Q-85,0 -90,-15 Z" fill="url(#gN)" stroke="${v.polish?n1:'#b07a68'}" stroke-width="1"/>
+${v.polish?'':'<path d="M-128,-11 Q-137,0 -128,11 L-124,10 Q-130,0 -124,-10 Z" fill="#fbf0e8"/>'}
+${v.id=='teengirl'?'<path d="M-135,-6 L-124,-4 L-128,4 L-135,3 Z" fill="'+m+'"/>':''}
+<ellipse cx="-106" cy="-6" rx="11" ry="3.2" fill="#fff" opacity="${v.polish?.7:.5}"/>
+<path d="M-90,-15 Q-85,0 -90,15" stroke="#5a2a18" stroke-opacity=".4" stroke-width="2" fill="none"/></g></g></svg>`;
+}
+let photos={},ph=null,hv=HANDS[0],turn=Math.floor(Math.random()*HANDS.length);
+function pickHand(){
+ const loaded=HANDS.filter(h=>photos[h.id]);
+ if(loaded.length){let h=loaded[turn%loaded.length];if(loaded.length>1&&h===hv){turn++;h=loaded[turn%loaded.length]}hv=h;ph=photos[h.id]}else{hv=HANDS[turn%HANDS.length];ph=null}
+ turn++;
+}
+let busy=false,inspecting=-1;
+const held=$('#held'),sway=$('#sway');
+function frame(){ /* returns geometry of the case window inside #held local coords */
+ return ph?{x:ph.win.x,y:ph.win.y,w:ph.win.w,h:ph.win.h}:{x:0,y:0,w:300,h:520};
+}
+function mapTo(r){const f=frame(),s=Math.sqrt(r.width/f.w*r.height/f.h);return{s,x:r.left+r.width/2-(f.x+f.w/2)*s,y:r.top+r.height/2-(f.y+f.h/2)*s}}
+const slotRect=sl=>sl.querySelector(ph?'.sl':'.case').getBoundingClientRect();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const T=m=>`translate(${m.x}px,${m.y}px) scale(${m.s})`;
+function centerRect(){
+ const f=frame(),W=innerWidth,H=innerHeight;
+ const h=Math.min(H*.76,(W<700?W*.7:W*.42)*f.h/f.w),w=h*f.w/f.h;
+ const cx=document.body.classList.contains('pov')?(W>=1000?W*.72:W*.5):W*(W<700?.4:.45);
+ return{left:cx-w/2,top:H*.48-h/2,width:w,height:h};
+}
+function setupHeld(i){
+ heldSide='front';const fb=$('#flipT');if(fb)fb.textContent='Turn over';
+ const tp=NICO[i];
+ if(ph){
+  held.classList.add('photo');
+  sway.innerHTML='';sway.appendChild(composite(tp));
+ }else{
+  held.classList.remove('photo');
+  sway.innerHTML=handBack(hv)+`<div class="bigcase off">${caseHTML(tp,i)}</div>`+handThumb(hv);
+ }
+ const img=sway.querySelector('img');return img&&!img.complete?new Promise(r=>{img.onload=img.onerror=r}):Promise.resolve();
+}
+const anim=(el,kf,o)=>el.animate(kf,Object.assign({fill:'forwards'},o)).finished;
+const arc=$('#held .arc');
+/* a gentle rise-and-settle on its own layer, so the main move stays one continuous curve */
+/* ---------- autofocus: the eye racks between shelf and hand like a camera's AF, missing slightly, hunting, then locking ---------- */
+function afHand(dur){
+ const sw=$('#held .sway');if(!sw)return;
+ sw.getAnimations().filter(a=>a.id=='af').forEach(a=>a.cancel());
+ const total=dur+520,o=t=>Math.min(.999,t/total);
+ const a=sw.animate([
+  {filter:'blur(0px)',transform:'scale(1)'},
+  {filter:'blur(3.6px)',transform:'scale(1)',offset:o(dur*.6)},
+  {filter:'blur(4.2px)',transform:'scale(1)',offset:o(dur)},
+  {filter:'blur(0px)',transform:'scale(1.012)',offset:o(dur+150)},
+  {filter:'blur(1.7px)',transform:'scale(.996)',offset:o(dur+260)},
+  {filter:'blur(.3px)',transform:'scale(1.003)',offset:o(dur+380)},
+  {filter:'blur(0px)',transform:'scale(1)'}],{duration:total,easing:'linear'});
+ a.id='af';setTimeout(()=>sfx('af'),dur);
+}
+function afShelf(){
+ const sc=$('#scene');
+ sc.animate([{filter:'blur(6px) brightness(.75)'},{filter:'blur(4px) brightness(.85)',offset:.45},{filter:'blur(0px) brightness(1)',offset:.7},{filter:'blur(1.4px) brightness(1)',offset:.8},{filter:'blur(0px) brightness(1)'}],{duration:1150,easing:'ease-out'});
+ setTimeout(()=>sfx('af'),700);
+}
+const ARC=d=>[{transform:'none',easing:'cubic-bezier(.37,0,.63,1)'},{transform:`translateY(-70px) rotate(${2*d}deg)`,offset:.5,easing:'cubic-bezier(.37,0,.63,1)'},{transform:'none'}];
+
+async function grab(i){
+ if(busy||inspecting>=0)return;
+ busy=true;inspecting=i;
+ pickHand();
+ const slot=$(`.slot[data-i="${i}"]`);
+ slot.scrollIntoView({block:'nearest',behavior:'smooth'});
+ await setupHeld(i);
+ const r0=slotRect(slot),m0=mapTo(r0);
+ held.style.transform=T(m0);held.classList.add('show');
+ if(ph){
+  /* the hand comes in from off-screen with the case masked out, so it looks empty-handed */
+  const cv=$('#held canvas');cv.style.clipPath=ph.mask;
+  const f=frame(),off={x:innerWidth*1.02-f.x*m0.s*1.25,y:innerHeight*1.05-f.y*m0.s*1.25,s:m0.s*1.25};
+  sfx('reach');
+  await Promise.all([anim(held,[{transform:T(off)},{transform:T(m0)}],{duration:1000,easing:'cubic-bezier(.22,.61,.36,1)'}),anim(arc,[{transform:'rotate(7deg)'},{transform:'none'}],{duration:1000,easing:'cubic-bezier(.22,.61,.36,1)'})]);
+  cv.style.clipPath='';slot.classList.add('gone');sfx('grab');
+  await wait(200);
+ }else{
+  const hands=$$('#held .hand');
+  sfx('reach');
+  await Promise.all(hands.map(h=>anim(h,[{transform:'translate(520px,760px) rotate(10deg)'},{transform:'none'}],{duration:950,easing:'cubic-bezier(.22,.61,.36,1)'})));
+  $('#held .th').classList.remove('open');
+  await wait(170);
+  $('#held .bigcase').classList.remove('off');slot.classList.add('gone');sfx('grab');
+  await wait(120);
+ }
+ document.body.classList.add('inspect');
+ const m1=mapTo(centerRect());
+ sfx('lift');afHand(1300);
+ await Promise.all([anim(held,[{transform:T(m0)},{transform:T(m1)}],{duration:1300,easing:'cubic-bezier(.65,0,.35,1)'}),anim(arc,ARC(-1),{duration:1300})]);
+ document.body.classList.add('idle');busy=false;
+ $('#putBack').focus({preventScroll:true});
+}
+async function putBack(then){
+ if(busy||inspecting<0)return;
+ if(document.body.classList.contains('pov'))return povPutBack().then(()=>then&&then());busy=true;
+ const i=inspecting,slot=$(`.slot[data-i="${i}"]`);
+ document.body.classList.remove('idle');
+ const tilt=$('#held .tilt');tilt.classList.remove('zoom');tilt.style.transform='';
+ const m1=mapTo(centerRect()),r0=slotRect(slot),m0=mapTo(r0);
+ 
+ document.body.classList.remove('inspect');sfx('lift');afShelf();
+ await Promise.all([anim(held,[{transform:T(m1)},{transform:T(m0)}],{duration:1200,easing:'cubic-bezier(.65,0,.35,1)'}),anim(arc,ARC(1),{duration:1200})]);
+ slot.classList.remove('gone');sfx('shelve');
+ await wait(130);
+ if(ph){
+  const cv=$('#held canvas');cv.style.clipPath=ph.mask;
+  const f=frame(),off={x:innerWidth*1.02-f.x*m0.s*1.25,y:innerHeight*1.05-f.y*m0.s*1.25,s:m0.s*1.25};
+  sfx('reach');
+  await Promise.all([anim(held,[{transform:T(m0)},{transform:T(off)}],{duration:850,easing:'cubic-bezier(.32,0,.67,0)'}),anim(arc,[{transform:'none'},{transform:'rotate(7deg)'}],{duration:850,easing:'cubic-bezier(.32,0,.67,0)'})]);
+ }else{
+  $('#held .bigcase').classList.add('off');$('#held .th').classList.add('open');
+  await wait(140);
+  sfx('reach');
+  await Promise.all($$('#held .hand').map(h=>anim(h,[{transform:'none'},{transform:'translate(520px,760px) rotate(10deg)'}],{duration:800,easing:'cubic-bezier(.32,0,.67,0)'})));
+ }
+ held.classList.remove('show');held.getAnimations().forEach(a=>a.cancel());arc.getAnimations().forEach(a=>a.cancel());
+ inspecting=-1;busy=false;
+ if(then)then();else slot.focus({preventScroll:true});
+}
+/* ---------- the android clerk: he walks up to the shelf, takes the tape you picked and hands it to you ---------- */
+const POV=window.POV={ok:false,cur:null,poster:0,flip:1,empty:false,dirty:true,lastF:-1,box:null,ref:0,track:null,T:{start:.45,shelf:4.2,far:7.75,take:7.9},cache:{},FPS:24};
+const vf=document.createElement('video'),vr=document.createElement('video');
+[vf,vr].forEach(v=>{v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');v.style.display='none';document.body.appendChild(v)});
+vr.muted=true;
+/* load both clips fully into memory so every seek is instant and exact */
+[].forEach(([v,u])=>fetch(u).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b)}).catch(()=>{v.src=u}));
+let povReady=0;const ready=()=>{if(++povReady==3)POV.ok=!matchMedia('(prefers-reduced-motion: reduce)').matches};
+[vf,vr].forEach(v=>v.addEventListener('loadeddata',ready,{once:true}));
+Promise.reject().then(r=>r.json()).then(t=>{POV.track=t;ready()}).catch(()=>{});
+const pc=$('#povc'),px=pc.getContext('2d',{willReadFrequently:true}),PW=pc.width,PH=pc.height;
+const off=document.createElement('canvas'),ox=off.getContext('2d',{willReadFrequently:true}),lc=document.createElement('canvas'),lx=lc.getContext('2d',{willReadFrequently:true});
+const side=()=>innerWidth>=1000;
+/* the video sits behind the shelf; on wide screens it's shifted right so the clerk walks up in the open part of the store */
+function povSize(){
+ const W=innerWidth,H=innerHeight,wide=side(),s=Math.max(W/PW,H/PH)*(wide?.8:1),w=PW*s,h=PH*s;
+ /* zoomed out a little on wide screens, standing on the floor, its edges fading into the store photo */
+ const left=wide?Math.max(W-w,W*.72-w/2):(W-w)/2,top=wide?H-h:(H-h)/2;
+ Object.assign(pc.style,{width:w+'px',height:h+'px',left:left+'px',top:top+'px'});
+ pc.classList.toggle('feather',wide);
+}
+povSize();addEventListener('resize',povSize);
+function sleeve(i){
+ if(POV.cache[i])return POV.cache[i];
+ const c=document.createElement('canvas');c.width=300;c.height=500;const x=c.getContext('2d');
+ x.fillStyle='#050505';x.fillRect(0,0,300,500);
+ const img=new Image();img.src=NICO[i].src;
+ const draw=()=>{const ih=Math.min(440,300*img.naturalHeight/img.naturalWidth),iw=ih*img.naturalWidth/img.naturalHeight,top=(500-ih)/2;x.drawImage(img,(300-iw)/2,top,iw,ih);
+  x.textAlign='center';x.textBaseline='middle';x.font='600 14px "Barlow Condensed",sans-serif';x.fillStyle='#aaa';x.fillText('H I - F I   S T E R E O',150,top/2);x.fillStyle='#777';x.fillText('V I D E O C A S S E T T E',150,top+ih+(500-top-ih)/2);POV.dirty=true};
+ img.complete?draw():img.onload=draw;
+ return POV.cache[i]=c;
+}
+/* how much a pixel belongs to the blue cover (0..1); the clerk's pale-blue screen face never counts */
+function blueA(r,g,b){if(r>=90||b<35)return 0;const a=Math.min((b/(g+1)-1.3)/.25,(b-r*2.4)/25);return a<=0?0:a>1?1:a}
+function frameIndex(v){const n=POV.track.length,t=(v===POV.mtV&&POV.mt!=null)?POV.mt:v.currentTime;let k=Math.round(t*POV.FPS);k=Math.max(0,Math.min(n-1,k));return v===vr?n-1-k:k}
+function povDraw(){
+ const v=POV.cur;if(!v)return;
+ px.drawImage(v,0,0,PW,PH);
+ const tb=POV.track[frameIndex(v)];
+ if(!tb){POV.box=null;return}
+ const [bx,by,bw,bh]=tb;POV.box=tb;
+ const x0=Math.max(0,Math.floor(bx-4)),y0=Math.max(0,Math.floor(by-4)),x1=Math.min(PW,Math.ceil(bx+bw+4)),y1=Math.min(PH,Math.ceil(by+bh+4)),w=x1-x0,h=y1-y0;
+ const im=px.getImageData(x0,y0,w,h),d=im.data;
+ /* sleeve laid into the tracked (smoothed) cover box, keeping its shape; anything hidden by the robot's head stays hidden */
+ off.width=w;off.height=h;ox.fillStyle='#070707';ox.fillRect(0,0,w,h);
+ if(!POV.empty){const sh=Math.max(bh,bw/.62),fw=bw*POV.flip;ox.drawImage(sleeve(POV.poster),bx-x0+(bw-fw)/2,by-y0+bh-sh,fw,sh)}
+ const sd=ox.getImageData(0,0,w,h).data;
+ let sum=0,cnt=0;for(let i=0;i<d.length;i+=16){if(blueA(d[i],d[i+1],d[i+2])>.9){sum+=d[i+2];cnt++}}
+ if(cnt){const r=sum/cnt;POV.ref=POV.ref?POV.ref*.9+r*.1:r}
+ const ref=POV.ref||100,LW=Math.max(2,Math.round(w/14)),LH=Math.max(2,Math.round(h/14));
+ lc.width=LW;lc.height=LH;lx.imageSmoothingEnabled=true;lx.drawImage(pc,x0,y0,w,h,0,0,LW,LH);
+ const ld=lx.getImageData(0,0,LW,LH).data;
+ for(let i=0;i<d.length;i+=4){const a=blueA(d[i],d[i+1],d[i+2]);if(!a)continue;
+  const p=i>>2,yy=(p/w)|0,xx=p-yy*w,li=((Math.min(LH-1,(yy*LH/h)|0))*LW+Math.min(LW-1,(xx*LW/w)|0))*4,lb=ld[li+2]>30?ld[li+2]:ref;
+  const s=Math.min(1.25,Math.max(.6,.45+.55*lb/ref)),k=1-a;
+  d[i]=sd[i]*s*a+d[i]*k;d[i+1]=sd[i+1]*s*a+d[i+1]*k;d[i+2]=sd[i+2]*s*a+d[i+2]*k}
+ px.putImageData(im,x0,y0);
+}
+/* draw exactly once per decoded video frame */
+/* draw on each decoded frame, using that frame's own timestamp so poster and picture always match */
+const hasVFC='requestVideoFrameCallback' in HTMLVideoElement.prototype;
+if(hasVFC)[vf,vr].forEach(v=>{const cb=(now,meta)=>{if(POV.cur===v&&POV.track&&document.body.classList.contains('pov')){POV.mt=meta.mediaTime;POV.mtV=v;POV.lastF=frameIndex(v)+(v===vr?10000:0);POV.dirty=false;povDraw()}v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb)});
+(function loop(){const v=POV.cur;if(v&&document.body.classList.contains('pov')&&POV.track){const f=frameIndex(v)+(v===vr?10000:0);if((!hasVFC&&f!==POV.lastF)||POV.dirty){POV.lastF=f;POV.dirty=false;povDraw()}}requestAnimationFrame(loop)})();
+function seg(v,from,to,cues=[],rate=1){
+ return new Promise(res=>{
+  POV.cur=v;POV.dirty=true;v.playbackRate=rate;const go=()=>{v.play().catch(()=>{});const fired=new Set();
+   const chk=()=>{for(const[t,k]of cues)if(!fired.has(t)&&v.currentTime>=t){fired.add(t);typeof k=='function'?k():sfx(k)}
+    if(v.currentTime>=to-.03||v.ended){v.pause();res()}else requestAnimationFrame(chk)};chk()};
+  if(Math.abs(v.currentTime-from)<.12)go();else{v.addEventListener('seeked',go,{once:true});v.currentTime=from}
+ });
+}
+const tween=(ms,fn,ease=p=>p<.5?2*p*p:1-(-2*p+2)**2/2)=>new Promise(r=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/ms);fn(ease(p));POV.dirty=true;p<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+/* screen rectangle of the cover in the video right now */
+function coverRect(){const b=POV.box||[PW*.45,PH*.4,60,90],r=pc.getBoundingClientRect(),k=r.width/PW,sh=Math.max(b[3],b[2]/.62);return{left:r.left+b[0]*k,top:r.top+(b[1]+b[3]-sh)*k,width:b[2]*k,height:sh*k}}
+/* a copy of the tape travels between the shelf and the clerk's hands, following his hands as he moves */
+function fly(i,toShelf,ms=700){
+ const slot=$(`.slot[data-i="${i}"]`),src=slot.querySelector('.case').getBoundingClientRect();
+ const el=document.createElement('div');el.className='flyer';el.innerHTML=caseHTML(NICO[i],i);document.body.appendChild(el);
+ const c=el.firstElementChild;c.style.width=src.width+'px';
+ if(!toShelf)slot.classList.add('gone');
+ return tween(ms,p=>{
+  const a=coverRect(),A=toShelf?a:src,B=toShelf?src:a,lift=Math.sin(Math.PI*p)*-40;
+  const l=A.left+(B.left-A.left)*p,t=A.top+(B.top-A.top)*p+lift,w=A.width+(B.width-A.width)*p;
+  el.style.transform=`translate(${l}px,${t}px) scale(${w/src.width}) rotate(${Math.sin(Math.PI*p)*(toShelf?4:-4)}deg)`;
+ }).then(()=>{el.remove();if(toShelf)slot.classList.remove('gone')});
+}
+/* a different person's hand takes over the tape at the close-up, aligned to the case in the video */
+async function handIn(i){
+ pickHand();if(!ph||!POV.box)return;
+ await setupHeld(i);
+ const b=POV.box,r=pc.getBoundingClientRect(),k=r.width/PW,rect={left:r.left+b[0]*k,top:r.top+b[1]*k,width:b[2]*k,height:b[3]*k};
+ const m=mapTo(rect),m1=mapTo(centerRect());
+ held.style.transform=T(m);held.classList.add('show');document.body.classList.add('hand');
+ await anim(held,[{transform:T(m),opacity:0},{transform:T(m1),opacity:1}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'});
+}
+async function handOut(){
+ if(!document.body.classList.contains('hand'))return;
+ const tilt=$('#held .tilt');tilt.classList.remove('zoom');tilt.style.transform='';
+ await anim(held,[{opacity:1},{opacity:0}],{duration:420,easing:'ease-in'});
+ document.body.classList.remove('hand');held.classList.remove('show');held.getAnimations().forEach(a=>a.cancel());arc.getAnimations().forEach(a=>a.cancel());
+}
+/* the clerk walks over, reaches into the Nico Mastorakis shelf, pulls your tape and hands it to you */
+async function povGrab(i){
+ const T=POV.T;busy=true;inspecting=i;POV.poster=i;POV.flip=1;POV.empty=false;POV.ref=0;sleeve(i);
+ povSize();vf.currentTime=T.start;POV.cur=vf;POV.dirty=true;
+ document.body.classList.add('pov','inspect');document.body.classList.toggle('pov-side',side());
+ await wait(380);
+ await seg(vf,T.start,T.shelf,[[T.start+.2,'servo'],[2.9,'reach']]);
+ $(`.slot[data-i="${i}"]`).classList.add('gone');sfx('grab');
+ await seg(vf,T.shelf,vf.duration,[[T.far,()=>document.body.classList.add('far')],[T.take,'grab']]);
+ await handIn(i);
+ document.body.classList.add('idle');busy=false;$('#putBack').focus({preventScroll:true});
+}
+/* you hand it back, he slides it into its spot on the shelf and walks away */
+async function povPutBack(){
+ const T=POV.T;busy=true;document.body.classList.remove('idle');await handOut();
+ const D=vr.duration;
+ await seg(vr,0,D-T.shelf,[[D-T.take,'grab'],[D-T.far,()=>document.body.classList.remove('far')]]);
+ $(`.slot[data-i="${inspecting}"]`).classList.remove('gone');sfx('shelve');
+ await seg(vr,D-T.shelf,D-T.start,[[D-2.9,'reach'],[D-1.2,'servo']]);
+ document.body.classList.remove('pov','inspect','pov-side');await wait(450);
+ POV.cur=null;inspecting=-1;busy=false;
+}
+/* he puts this one back and pulls the next straight from the shelf, no walk */
+async function povSwap(j){
+ const T=POV.T;busy=true;document.body.classList.remove('idle');await handOut();
+ const D=vr.duration,F=1.7;
+ await seg(vr,0,D-T.shelf,[[D-T.take,'grab'],[D-T.far,()=>document.body.classList.remove('far')]],F);
+ $(`.slot[data-i="${inspecting}"]`).classList.remove('gone');sfx('shelve');
+ inspecting=j;POV.poster=j;sleeve(j);
+ await wait(120);
+ $(`.slot[data-i="${j}"]`).classList.add('gone');sfx('grab');
+ await seg(vf,T.shelf,vf.duration,[[T.far,()=>document.body.classList.add('far')],[T.take,'grab']],F);
+ await handIn(j);
+ document.body.classList.add('idle');busy=false;
+}
+/* the same hand slides this tape back into its slot, moves along the shelf and pulls the next one */
+async function handSwap(j){
+ if(busy||inspecting<0)return;busy=true;
+ const i=inspecting,sA=$(`.slot[data-i="${i}"]`),sB=$(`.slot[data-i="${j}"]`);
+ document.body.classList.remove('idle');
+ const tilt=$('#held .tilt');tilt.classList.remove('zoom');tilt.style.transform='';
+ const m1=mapTo(centerRect()),mA=mapTo(slotRect(sA));
+ document.body.classList.remove('inspect');sfx('lift');
+ await Promise.all([anim(held,[{transform:T(m1)},{transform:T(mA)}],{duration:1000,easing:'cubic-bezier(.65,0,.35,1)'}),anim(arc,ARC(1),{duration:1000})]);
+ sA.classList.remove('gone');sfx('shelve');
+ await setupHeld(j);
+ if(ph)$('#held canvas').style.clipPath=ph.mask;
+ await wait(90);
+ const rB=slotRect(sB),mB=mapTo(rB);
+ sfx('reach');
+ await anim(held,[{transform:T(mA)},{transform:T(mB)}],{duration:620,easing:'cubic-bezier(.45,0,.25,1)'});
+ if(ph)$('#held canvas').style.clipPath='';else{$('#held .th').classList.remove('open');await wait(150);$('#held .bigcase').classList.remove('off')}
+ sB.classList.add('gone');sfx('grab');inspecting=j;
+ await wait(180);
+ document.body.classList.add('inspect');sfx('lift');
+ const m2=mapTo(centerRect());afHand(1300);
+ await Promise.all([anim(held,[{transform:T(mB)},{transform:T(m2)}],{duration:1300,easing:'cubic-bezier(.65,0,.35,1)'}),anim(arc,ARC(-1),{duration:1300})]);
+ document.body.classList.add('idle');busy=false;
+}
+/* turn the case over to read the back, and again to see the front */
+async function flip(){
+ if(busy||inspecting<0)return;busy=true;
+ const t=$('#held .tilt');t.classList.remove('zoom');t.style.transform='';sfx('turn');
+ await anim(arc,[{transform:'none'},{transform:'rotateY(90deg) scale(.96)'}],{duration:230,easing:'cubic-bezier(.5,0,.9,.6)'});
+ heldSide=heldSide=='front'?'back':'front';
+ if(ph)drawComposite($('#held canvas'),NICO[inspecting],heldSide);
+ else{const bc=$('#held .bigcase .sl');if(bc){if(heldSide=='back'){bc.dataset.front=bc.innerHTML;const cv=backSleeve(inspecting);bc.innerHTML='';const im=document.createElement('canvas');im.width=600;im.height=1000;im.getContext('2d').drawImage(cv,0,0);im.style.cssText='width:100%;height:100%;display:block';bc.appendChild(im)}else if(bc.dataset.front)bc.innerHTML=bc.dataset.front}}
+ $('#flipT').textContent=heldSide=='back'?'Turn to front':'Turn over';
+ await anim(arc,[{transform:'rotateY(-90deg) scale(.96)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.1,.4,.5,1)'});
+ arc.getAnimations().forEach(a=>a.cancel());afHand(0);
+ busy=false;
+}
+$('#flipT').onclick=flip;
+$('#putBack').onclick=()=>putBack();
+$('#veil').onclick=()=>putBack();
+$('#nextT').onclick=()=>{if(busy||inspecting<0)return;const i=inspecting,j=(i+1)%NICO.length;handSwap(j)};
+$('#prevT').onclick=()=>{if(busy||inspecting<0)return;const i=inspecting,j=(i+NICO.length-1)%NICO.length;handSwap(j)};
+addEventListener('keydown',e=>{
+ if($('#studio').classList.contains('on')){if(e.key=='Escape')closeStudio();return}
+ if(inspecting>=0){if(e.key=='Escape')putBack();if(e.key=='ArrowRight')$('#nextT').click();if(e.key=='ArrowLeft')$('#prevT').click();return}
+});
+/* turn the case with the pointer; tap the cover to look closer */
+addEventListener('pointermove',e=>{
+ if(!document.body.classList.contains('idle')||(document.body.classList.contains('pov')&&!document.body.classList.contains('hand')))return;
+ const t=$('#held .tilt');if(t.classList.contains('zoom'))return;
+ const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ t.style.transform=`rotateY(${x*20}deg) rotateX(${-y*10}deg)`;const now=performance.now();if(Math.abs(x-(t._x||0))>.12&&now-(t._t||0)>350){t._x=x;t._t=now;sfx('turn')}
+});
+addEventListener('pointerdown',e=>{
+ if(!document.body.classList.contains('idle')||(document.body.classList.contains('pov')&&!document.body.classList.contains('hand'))||e.target.closest('#hud'))return;
+ const r=centerRect();
+ if(e.clientX>r.left&&e.clientX<r.left+r.width&&e.clientY>r.top&&e.clientY<r.top+r.height){
+  e.stopPropagation();e.preventDefault();
+  const t=$('#held .tilt'),f=frame(),k=r.width/f.w;
+  t.style.transformOrigin=`${f.x+(e.clientX-r.left)/k}px ${f.y+(e.clientY-r.top)/k}px`;
+  t.classList.toggle('zoom');sfx('tap');
+ }
+},true);
+
+/* ---------- photoreal hand: chroma key ---------- */
+function keyHand(img){
+ const max=1200,sc=Math.min(1,max/img.naturalWidth);let W=Math.round(img.naturalWidth*sc),H=Math.round(img.naturalHeight*sc);
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+ const d=x.getImageData(0,0,W,H),p=d.data,xs=[],ys=[];
+ for(let i=0;i<p.length;i+=4){
+  const r=p[i],g=p[i+1],b=p[i+2],gk=g-Math.max(r,b),bk=b-Math.max(r,g);
+  if(g>120&&gk>70){p[i+3]=0;continue}
+  if(b>95&&bk>85){p[i+3]=0;const n=i/4;xs.push(n%W);ys.push((n/W)|0);continue}
+  if(g>90&&gk>22){p[i+3]=Math.round(255*Math.min(1,(70-gk)/48));p[i+1]=Math.max(r,b)}
+  else if(gk>4)p[i+1]=Math.max(r,b)+gk*.25;
+  else if(b>90&&bk>45){p[i+3]=Math.round(255*Math.min(1,(85-bk)/40));p[i+2]=Math.max(r,g)}
+ }
+ x.putImageData(d,0,0);
+ if(xs.length<W*H*.01)return null;
+ const q=(a,f)=>{a.sort((m,n)=>m-n);return a[Math.floor(a.length*f)]};
+ const x0=q(xs,.01),x1=q(xs,.99),y0=q(ys,.01),y1=q(ys,.99);
+ /* the case is solid red plastic: recolour the grey/clear rim around the sleeve window, leaving skin alone */
+ {const mx=(x1-x0)*.16,my=(y1-y0)*.09,X0=Math.max(0,x0-mx|0),X1=Math.min(W,x1+mx|0),Y0=Math.max(0,y0-my|0),Y1=Math.min(H,y1+my|0);
+  const dd=x.getImageData(X0,Y0,X1-X0,Y1-Y0),pp=dd.data,rw=X1-X0;
+  for(let k=0;k<pp.length;k+=4){
+   const a=pp[k+3];if(!a)continue;const r=pp[k],g=pp[k+1],b=pp[k+2],mxc=Math.max(r,g,b),mnc=Math.min(r,g,b);
+   const px=X0+(k/4)%rw,py=Y0+((k/4)/rw|0);if(px>=x0&&px<=x1&&py>=y0&&py<=y1)continue;
+   const sat=mxc-mnc,skin=r>g&&g>b&&r-b>34;if(skin||sat>46)continue;
+   const L=(r*.3+g*.55+b*.15)/255,f=Math.min(1,(46-sat)/26),hi=Math.max(0,L-.82)*4;
+   const R=Math.min(255,60+L*190+hi*40),G=Math.min(255,8+L*30+hi*120),B=Math.min(255,12+L*34+hi*110);
+   pp[k]=r+(R-r)*f;pp[k+1]=g+(G-g)*f;pp[k+2]=b+(B-b)*f;
+  }
+  x.putImageData(dd,X0,Y0)}
+ /* the photo ends at its frame: let the arm fade out at the bottom and right edges instead of stopping on a hard line */
+ x.globalCompositeOperation='destination-out';
+ let gr=x.createLinearGradient(0,H*.84,0,H);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=gr;x.fillRect(0,H*.84,W,H*.16);
+ gr=x.createLinearGradient(W*.86,0,W,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');x.fillStyle=gr;x.fillRect(W*.86,0,W*.14,H);
+ x.globalCompositeOperation='source-over';
+ const win={x:x0-2,y:y0-2,w:x1-x0+4,h:y1-y0+4},cx=win.x-win.w*.03,cy=win.y-win.h*.035,cw=win.w*1.09,ch=win.h*1.07;
+ return{hand:c,W,H,win,mask:`path(evenodd,'M0 0H${W}V${H}H0Z M${cx} ${cy}h${cw}v${ch}h${-cw}Z')`};
+}
+const compCache={};
+/* ---------- back covers: real details for each film, laid out like a 90s rental sleeve ---------- */
+const BACK={
+ wind:{y:1986,tag:"Her first chapter is going to be her last.",syn:"A mystery novelist leaves Los Angeles for the off-season silence of Monemvasia to write her next book. Then, through the howling wind, she sees the caretaker commit a murder. The village is empty, the phone lines are down, and the killer knows exactly what she saw.",cast:"Meg Foster · Wings Hauser · David McCallum · Robert Morley · Steve Railsback",dir:"Directed by Nico Mastorakis",extra:"Music by Hans Zimmer & Stanley Myers",min:92,r:"NR"},
+ noon:{y:1988,tag:"Don't drink the water!",syn:"Something has been put in the water of a sleepy desert town, and its people are turning into raving killers. A vacationing lawyer, a drifter with a past and the local sheriff must hold the line, while a silent albino stranger watches it all from the hills.",cast:"Wings Hauser · Bo Hopkins · George Kennedy · Brion James · Kimberly Beck",dir:"Directed by Nico Mastorakis",extra:"Filmed in Moab and Arches National Park, Utah",min:96,r:"R"},
+ bloodstone:{y:1988,tag:"A priceless ruby. A deadly curse. A honeymoon from hell.",syn:"Honeymooning in India, an ex-cop and his new bride discover a stolen, legendary ruby hidden in their luggage. When the thieves kidnap her to get it back, he joins forces with a fearless, fast-talking taxi driver to rescue her and outrun a centuries-old curse.",cast:"Brett Stimely · Rajinikanth · Anna Nicholas · Christopher Neame · Charlie Brill",dir:"Directed by Dwight H. Little",extra:"Written & produced by Nico Mastorakis",min:91,r:"PG-13"},
+ glitch:{y:1988,tag:"It's all about breaking in, breaking through, and breaking even!",syn:"Two small-time burglars break into a Hollywood producer's mansion just as a hundred hopeful models arrive for an audition. So they pose as the producers and cast a movie that doesn't exist, until the real owner's creditors show up to collect.",cast:"Will Egan · Steve Donmyer · Julia Nickson · Ji-Tu Cumbuka · Dick Gautier · Ted Lange",dir:"Written & directed by Nico Mastorakis",extra:"",min:88,r:"R"},
+ grandma:{y:1988,tag:"She'll spoil you to death!",syn:"After losing their father, teenage Lynn and her little brother David move in with their grandparents on a sunny California citrus farm. Grandma bakes, Grandpa smiles, and bodies keep turning up nearby. David is certain the sweet old couple are hiding something terrible.",cast:"Eric Foster · Kim Valentine · Len Lesser · Ida Lee · Brinke Stevens",dir:"Directed by Peter Rader",extra:"Produced by Nico Mastorakis",min:90,r:"R"},
+ darkroom:{y:1989,tag:"He kills at the blink of an eye.",syn:"Janet comes home from college to her family's isolated farmhouse. Someone is out there with a camera, and everyone he photographs ends up dead. To survive the night she must uncover the secret her family has kept buried for years.",cast:"Aarin Teich · Jill Pierce · Jeff Arbaugh · Sara Lee Wade",dir:"Directed by Terrence O'Hara",extra:"A Nico Mastorakis production",min:85,r:"R"},
+ hired:{y:1990,tag:"No man on Earth could get him out of prison alive. Seven women will try.",syn:"Mercenary Frank Ryan is hired to free a rebel leader held by an island dictator. His cover: a fashion designer touring with seven gorgeous models. Their real line of work: commando raids. Fashion week has never been this explosive.",cast:"Brian Thompson · Oliver Reed · George Kennedy · José Ferrer · Michelle Moffett · Barbara Niven",dir:"Directed by Nico Mastorakis & Peter Rader",extra:"",min:91,r:"R"},
+ cold:{y:1990,tag:"Lost in a sea of passion he found the girl of his nightmares.",syn:"A top fashion photographer is tormented by dreams in which he murders a beautiful stranger. Then he meets her, alive, and falls for her. Is he losing his mind, or is someone planting the visions in his head?",cast:"Jeff Lester · Adrianne Sachs · Marc Singer · Brian Thompson · Shannon Tweed · David Soul · Tippi Hedren",dir:"Directed by Nico Mastorakis",extra:"",min:112,r:"R"},
+ naked:{y:1992,tag:"Two Franks. One suitcase. Zero chance.",syn:"Two friends, both named Frank, end up with a suitcase full of evidence against a mob boss. To dodge his hit man they disguise themselves as women and hide out at a beauty pageant. It's the perfect cover, until the mobster falls for one of them.",cast:"Robert Caso · Kevin Schon · Courtney Gibbs · Herb Edelman · M. Emmet Walsh · Erik Estrada · Zsa Zsa Gabor · Little Richard",dir:"Directed by Nico Mastorakis",extra:"",min:92,r:"NR"},
+ com:{y:2002,tag:"In cyberspace no one can hear you scream.",syn:"Laid up in a high-tech Hollywood Hills house after a skiing accident, Sondra spends her nights in an online chat room. One flirtation catches the eye of a killer who streams his crimes live on the net, and now he has chosen her.",cast:"Nastassja Kinski · Nicollette Sheridan · Roger Daltrey · Huey Lewis · Melinda Clarke",dir:"Directed by Nico Mastorakis",extra:"",min:96,r:"NR"},
+ terminal:{y:1987,tag:"Some of the pictures these guys take could get them arrested. One picture could get them killed.",syn:"Two Venice Beach shutterbugs accidentally photograph a murder. Their only clue: a woman, shot from behind, with a rose tattoo. The hunt for her takes them from the boardwalk to Las Vegas, where the shooting is no longer with cameras.",cast:"Mark Hennessy · Scott King · Hope Marie Carlton · Steve Donmyer · John Vernon · Ted Lange",dir:"Directed by Nico Mastorakis",extra:"Music by Hans Zimmer",min:105,r:"R"},
+ time:{y:1984,tag:"Was he a criminal, a fugitive or a god?",syn:"After a strange storm, an astronaut's widow and her young son find a man washed up on the beach of their Greek island. He has no memory and uncanny powers, and he claims to come from another time, searching for a brother who came long before him.",cast:"Keir Dullea · Adrienne Barbeau · Peter Hobbs · Jeremy Licht",dir:"Written & directed by Nico Mastorakis",extra:"Also released as The Next One",min:105,r:"NR"},
+ island:{y:1976,tag:"Paradise has never been this deadly.",syn:"A charming young English couple arrive on Mykonos for a holiday among the whitewashed lanes. Behind their smiles they are killers who appoint themselves judges of everyone they meet, and the island becomes their hunting ground. The notorious cult shocker.",cast:"Robert Behling · Jane Lyle · Jessica Dublin · Gerard Gonalons",dir:"Written & directed by Nico Mastorakis",extra:"Filmed on Mykonos, Greece",min:108,r:"R"},
+ bloodtide:{y:1982,tag:"It feeds on human flesh!",syn:"An American couple travel to a remote Greek island to find his missing sister. A treasure hunter's blasting has woken something in the sea caves, and the islanders have gone back to an ancient ritual to keep it fed.",cast:"James Earl Jones · José Ferrer · Lila Kedrova · Martin Kove · Mary Louise Weller · Lydia Cornell · Deborah Shelton",dir:"Directed by Richard Jefferies",extra:"Written & produced by Nico Mastorakis",min:82,r:"R"},
+ blind:{y:1984,tag:"You won't be coming home alone.",syn:"Blinded in an accident, an American ad man in Athens agrees to test an experimental computer implant that lets him see again, in glowing digital lines. Soon he is the only one who can track a killer with a surgeon's touch who preys on young women.",cast:"Joseph Bottoms · Kirstie Alley · Keir Dullea · James Daughton · Lana Clarkson · Marina Sirtis",dir:"Directed by Nico Mastorakis",extra:"Music by Stanley Myers",min:99,r:"R"},
+ sky:{y:1985,tag:"Three college guys, one secret tape and every spy in the Aegean.",syn:"Three American college buddies on vacation in Greece end up with a top-secret tape that both the KGB and the CIA want back. Cue chases across the islands, explosions, a helicopter and at least one escape in drag.",cast:"Daniel Hirsch · Clayton Norcross · Frank Schultz · Lauren Taylor",dir:"Directed by Nico Mastorakis",extra:"Filmed in Greece",min:100,r:"NR"},
+ zero:{y:1986,tag:"Dawn of a new breed of heroes.",syn:"Fresh from winning a paintball tournament, the Zero Boys and their girlfriends head for a cabin deep in the woods to celebrate. Someone is already out there waiting, and this time the guns aren't loaded with paint.",cast:"Daniel Hirsch · Kelli Maroney · Nicole Rio · Tom Shell · Jared Moses · Joe Estevez",dir:"Written & directed by Nico Mastorakis",extra:"Music by Hans Zimmer & Stanley Myers",min:89,r:"R"},
+ tycoon:{y:1978,tag:"What he couldn't buy with money he stole with charm.",syn:"A lusty, self-made Greek shipping magnate sets his sights on the most famous woman in the world: the widow of an assassinated American president. A glamorous drama of yachts, islands and power, inspired by the headlines of its day.",cast:"Anthony Quinn · Jacqueline Bisset · Raf Vallone · Edward Albert · James Franciscus · Charles Durning",dir:"Directed by J. Lee Thompson",extra:"Story by Nico Mastorakis, Win Wells & Mort Fine",min:107,r:"R"},
+ blue:{y:1976,tag:"She can read your mind. And stop your heart.",syn:"Two smooth-talking hustlers in Athens are hired to guard a wealthy woman and her beautiful daughter. The girl is psychic and knows the truth behind a political assassination, which puts all of them in the sights of killers on bikes, in cars and in helicopters.",cast:"Peter Winter · Chris Nomikos · Maria Aliferi · Jessica Dublin",dir:"Written & directed by Nico Mastorakis",extra:"Nico Mastorakis's first feature",min:80,r:"NR"},
+ ninja:{y:1989,tag:"You don't have to be crazy to join, but if you are, it sure helps…",syn:"A snobby rich kid, a clumsy geek, a paranoid survivalist, two beach joggers, a secret agent and a mime sign up at master Chiba's martial arts school. Can this crew of misfits become ninjas before the showdown with a rival school?",cast:"Will Egan · Gerald Okamura · Kelly Randall · Michael David · Jeff Robinson",dir:"Directed by Nico Mastorakis",extra:"",min:92,r:"R"},
+ mykonos:{y:2018,tag:"Beyond the beaches. Into the soul of the island.",syn:"An award-winning feature documentary about the most famous party island in the Mediterranean: its beauty, its excesses, and the problems hidden behind four frantic months of summer, told by the people who live there all year round.",cast:"Narrated by Aris Gerontakis",dir:"Written, produced & directed by Nico Mastorakis",extra:"Best Documentary Feature, Los Angeles Independent Film Awards",min:77,r:"NR"}
+};
+const backKey={grandmother:'grandma',cold1:'cold',cold2:'cold',double:'terminal'};
+function wrap(x,text,maxW){const words=text.split(' '),lines=[];let l='';for(const w of words){const t=l?l+' '+w:w;if(x.measureText(t).width>maxW&&l){lines.push(l);l=w}else l=t}if(l)lines.push(l);return lines}
+const backCache={};
+/* the back sleeve, 600×1000, drawn once per tape */
+function backSleeve(i){
+ if(backCache[i])return backCache[i];
+ const tp=NICO[i],b=BACK[backKey[tp.k]||tp.k],c=document.createElement('canvas');c.width=600;c.height=1000;const x=c.getContext('2d');
+ backCache[i]=c;
+ const img=new Image();img.src=tp.src;
+ const draw=(sh=0,measure=false)=>{
+  x.fillStyle='#0b0b0d';x.fillRect(0,0,600,1000);
+  /* the poster, blurred and darkened, as the backdrop */
+  x.save();x.filter='blur(16px) brightness(.38) saturate(1.25)';const s=Math.max(640/img.naturalWidth,1040/img.naturalHeight);x.drawImage(img,300-img.naturalWidth*s/2,500-img.naturalHeight*s/2,img.naturalWidth*s,img.naturalHeight*s);x.restore();
+  const vg=x.createLinearGradient(0,0,0,1000);vg.addColorStop(0,'rgba(0,0,0,.35)');vg.addColorStop(.5,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=vg;x.fillRect(0,0,600,1000);
+  x.textAlign='center';x.textBaseline='alphabetic';
+  /* title */
+  x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=10;
+  let fs=60;x.font=`${fs}px Anton,Impact,sans-serif`;const T=tp.t.toUpperCase();while(x.measureText(T).width>540&&fs>30){fs-=2;x.font=`${fs}px Anton,Impact,sans-serif`}
+  x.save();x.font='600 30px "Barlow Condensed",Arial Narrow,sans-serif';x.fillStyle='#ffd45c';x.letterSpacing='6px';x.fillText('NICO MASTORAKIS',303,46+sh*.6);x.restore();
+  x.fillText(T,300,104+sh);
+  /* tagline */
+  x.font='italic 600 25px Georgia,serif';x.fillStyle='#ffd45c';
+  let y=146+sh;for(const l of wrap(x,b?b.tag:'',520)){x.fillText(l,300,y);y+=31}
+  x.shadowBlur=0;
+  /* two "stills": crops of the art in white-edged prints */
+  const still=(sx,sy,cx,cy,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.fillStyle='#f4efe3';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=14;x.fillRect(-118,-82,236,164);x.shadowBlur=0;
+   const iw=img.naturalWidth,ih=img.naturalHeight,cw=iw*.55,ch=cw*144/216;x.drawImage(img,iw*sx,ih*sy,cw,ch,-108,-72,216,144);x.restore()};
+  y+=10+sh*.5;still(.05,.22,168,y+82,-.04);still(.4,.5,432,y+92,.035);y+=196+sh*.5;
+  /* synopsis panel */
+  x.font='19px Georgia,serif';const syn=wrap(x,b?b.syn:'',500),ph=syn.length*27+40;
+  x.fillStyle='rgba(0,0,0,.62)';x.fillRect(36,y,528,ph);x.strokeStyle='#c8202b';x.lineWidth=3;x.strokeRect(36,y,528,ph);
+  x.fillStyle='#f1ece4';x.textAlign='left';let ty=y+34;for(const l of syn){x.fillText(l,58,ty);ty+=27}
+  y+=ph+30+sh*.6;
+  /* credits */
+  x.textAlign='center';x.fillStyle='#d9d2c4';x.font='600 15px "Barlow Condensed",Arial Narrow,sans-serif';
+  x.fillText('S T A R R I N G',300,y);y+=24;
+  x.font='600 20px "Barlow Condensed",Arial Narrow,sans-serif';x.fillStyle='#fff';
+  for(const l of wrap(x,b?b.cast:'',520)){x.fillText(l,300,y);y+=25}
+  y+=14;x.font='700 24px "Barlow Condensed",Arial Narrow,sans-serif';x.fillStyle='#ffd45c';x.fillText(b?b.dir:'',300,y);y+=28;
+  if(b&&b.extra){x.fillStyle='#bdb6a8';x.font='16px "Barlow Condensed",Arial Narrow,sans-serif';for(const l of wrap(x,b.extra,520)){x.fillText(l,300,y);y+=21}}
+  if(measure)return y;
+  /* spec bar */
+  x.fillStyle='#000';x.fillRect(0,912,600,88);x.fillStyle='#c8202b';x.fillRect(0,908,600,4);
+  x.strokeStyle='#fff';x.lineWidth=2;const rw=b&&b.r.length>2?92:64;x.strokeRect(26,930,rw,50);x.fillStyle='#fff';x.font='bold 28px Arial,sans-serif';x.textAlign='center';x.fillText(b?b.r:'',26+rw/2,966);
+  x.textAlign='left';x.font='600 16px "Barlow Condensed",Arial Narrow,sans-serif';x.fillStyle='#ddd';const tx=26+rw+18;
+  x.fillText(b?`COLOR  ·  APPROX. ${b.min} MIN.  ·  HI-FI STEREO`:'',tx,948);
+  x.fillStyle='#9a9389';x.fillText(b?`© ${b.y}  ·  BE KIND, REWIND`:'',tx,972);
+  /* store sticker */
+  x.save();x.translate(530,955);x.rotate(.18);x.fillStyle='#e8e2d8';x.beginPath();x.arc(0,0,34,0,7);x.fill();x.fillStyle='#c0262d';x.textAlign='center';x.font='bold 13px Arial,sans-serif';x.fillText('SUNSET',0,-2);x.fillText('VIDEO',0,13);x.restore();
+  invalidateHeld();
+ };
+ const go=()=>{const end=draw(0,true);draw(Math.max(0,Math.min(95,(878-end)/2.6)))};
+ img.complete&&img.naturalWidth?go():img.addEventListener('load',go);
+ return c;
+}
+let heldSide='front';window.backSleeve=backSleeve;window.NICO=NICO;
+function invalidateHeld(){if(inspecting>=0&&heldSide=='back'&&ph){const cv=$('#held canvas');if(cv)drawComposite(cv,NICO[inspecting],'back')}}
+
+function drawComposite(c,tp,side){
+ const x=c.getContext('2d'),w=ph.win;
+ const finish=()=>{const g=x.createLinearGradient(w.x,w.y,w.x+w.w,w.y+w.h);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(.3,'rgba(255,255,255,0)');g.addColorStop(.8,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.06)');x.fillStyle=g;x.fillRect(w.x,w.y,w.w,w.h);x.drawImage(ph.hand,0,0)};
+ x.clearRect(0,0,c.width,c.height);
+ if(side=='back'){x.drawImage(backSleeve(NICO.indexOf(tp)),w.x,w.y,w.w,w.h);finish();return}
+ const img=new Image();
+ const draw=()=>{
+  x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='#030303';x.fillRect(w.x,w.y,w.w,w.h);
+  const ih=w.w*img.naturalHeight/img.naturalWidth,top=w.y+(w.h-ih)/2,band=(w.h-ih)/2;
+  x.drawImage(img,w.x,top,w.w,ih);
+  x.textAlign='center';x.textBaseline='middle';x.font=`600 ${Math.round(w.w*.052)}px "Barlow Condensed",sans-serif`;
+  if(band>w.w*.05){x.fillStyle='#bbb';x.fillText('H I - F I   S T E R E O',w.x+w.w/2,w.y+band/2);x.fillStyle='#888';x.fillText('V I D E O C A S S E T T E',w.x+w.w/2,top+ih+band/2)}
+  const r=w.w*.085,cx=w.x+w.w*.86,cy=w.y+band*.55;
+  if(band>r){x.fillStyle='#e8e2d8';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#c0262d';x.font=`700 ${Math.round(r*.38)}px "Barlow Condensed",sans-serif`;x.fillText('SUNSET',cx,cy-r*.22);x.fillText('VIDEO',cx,cy+r*.24)}
+  finish();
+ };
+ img.onload=draw;img.src=tp.src;if(img.complete)draw();
+}
+function composite(tp){
+ const c=document.createElement('canvas');c.className='photo';c.width=ph.W;c.height=ph.H;
+ c.style.width=ph.W+'px';c.style.height=ph.H+'px';
+ drawComposite(c,tp,'front');backSleeve(NICO.indexOf(tp));
+ return c;
+}
+function loadHand(id,url,save){
+ const img=new Image(),st=$('#s-'+id);
+ img.onload=()=>{
+  const k=keyHand(img);
+  if(!k){st.textContent='No blue cover window found. Check the colours.';return}
+  photos[id]=k;st.textContent=url==BUILTIN[id]?'Photo on (built in)':'Photo on';
+  if(save&&!store.set('svc-hand-'+id,url))st.textContent='Photo on (too big to remember after reload)';
+ };
+ img.src=url;
+}
+function loadBg(url,save){const im=$('#bgPhoto');if(save)im.dataset.custom=1;else delete im.dataset.custom;im.onload=placeBg;im.onerror=()=>document.body.classList.remove('photo-bg');im.src=url;document.body.classList.add('photo-bg');$('#sBg').textContent=save?'Your store':'Default store';if(save&&!store.set('svc-bg',url))$('#sBg').textContent='Your store (too big to remember after reload)'}
+function shrink(file,max,type,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/im.naturalWidth),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL(type,.9))};im.src=r.result};r.readAsDataURL(file)}
+$('#fBg').onchange=e=>{const f=e.target.files[0];if(f)shrink(f,1920,'image/jpeg',u=>loadBg(u,true))};
+$('#xBg').onclick=()=>{store.del('svc-bg');loadBg('p/store-bg2.jpg')};
+const BUILTIN={man:'p/hand-man.jpg',teenboy:'p/hand-teenboy.jpg',young:'p/hand-young.jpg',woman:'p/hand-woman.jpg'};
+const HAND_PROMPT=h=>`Cinematic 16:9 photograph, IMAX camera look, sharp focus. First-person view: ${h.who} right hand holds an empty clear plastic VHS clamshell case upright, facing the camera straight on, perfectly flat, no perspective tilt. The case fills about 70% of the frame height and sits slightly left of centre. The thumb rests on the front of the case near the right edge at mid-height, nail visible; the other fingers are behind the case. The front cover window of the case is a flat, evenly lit, solid pure blue card (#0000FF), no texture, no print, only a faint reflection on the plastic. ${h.det} Background: solid pure chroma-key green (#00FF00), evenly lit, no shadows, no gradient. Warm fluorescent light from top-left, realistic skin texture. No blue or green anywhere on the hand, sleeve or jewellery. Nothing else in frame.`;
+$('#handSlots').innerHTML=HANDS.map(h=>`<div><b>${h.name}</b><div class="row"><label class="ic">Load photo<input type="file" data-h="${h.id}" accept="image/*"></label><button class="ic" data-x="${h.id}">Use drawing</button><span class="st" id="s-${h.id}">Built-in drawing</span></div><pre id="p-${h.id}"></pre><button class="ic" data-copy="p-${h.id}">Copy prompt</button></div>`).join('');
+HANDS.forEach(h=>$('#p-'+h.id).textContent=HAND_PROMPT(h));
+$('#handSlots').addEventListener('change',e=>{const id=e.target.dataset.h,f=e.target.files[0];if(id&&f){store.del('svc-off-'+id);shrink(f,1400,'image/jpeg',u=>loadHand(id,u,true))}});
+$('#handSlots').addEventListener('click',e=>{const id=e.target.dataset.x;if(id){delete photos[id];store.del('svc-hand-'+id);if(BUILTIN[id])store.set('svc-off-'+id,'1');$('#s-'+id).textContent='Drawing'}});
+{const v=$('#bgVid');fetch('p/store-loop.mp4').then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);v.play().then(()=>document.body.classList.add('live')).catch(()=>{v.addEventListener('playing',()=>document.body.classList.add('live'),{once:true});addEventListener('pointerdown',()=>v.play(),{once:true})})}).catch(()=>{});}
+{const b=store.get('svc-bg');if(b){loadBg(b);$('#bgPhoto').dataset.custom=1}else loadBg('p/store-bg2.jpg');const old=store.get('svc-hand');if(old){store.set('svc-hand-man',old);store.del('svc-hand')}HANDS.forEach(h=>{const u=store.get('svc-hand-'+h.id)||(store.get('svc-off-'+h.id)?null:BUILTIN[h.id]);if(u)loadHand(h.id,u)})}
+
+/* ---------- studio + prompts ---------- */
+$('#pBg').textContent=`Cinematic 16:9 photograph, IMAX camera look. Interior of a small independent video rental store in Los Angeles, early 1990s, at night. Shot on 35mm film, 50mm lens wide open at f/1.2, focused on nothing, so the whole store is softly out of focus with large round bokeh, yet every object still reads by shape and colour. Back wall lined with framed painted one-sheet movie posters in late-80s action and horror style. Long aisles of shelves packed with coloured VHS clamshell spines. A pink neon cursive sign glowing on the back wall, cyan neon strips, a cardboard movie standee, a popcorn machine, a CRT television on a stand glowing blue, a checkout counter with a rewinder. Flickering fluorescent tubes in a dropped ceiling, teal and magenta neon spill on worn grey carpet, light haze, fine film grain. The centre of the frame darker and emptier, as if a shelf will stand in front of it. No people. No legible text or logos anywhere, all lettering too blurred to read.`;
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy prompt',1600)});
+function closeStudio(){$('#studio').classList.remove('on')}
+($('#openStudio')||{}).onclick=()=>{$('#studio').classList.add('on');$('#closeStudio').focus()};
+$('#closeStudio').onclick=closeStudio;
+$('#studio').onclick=e=>{if(e.target.id=='studio')closeStudio()};
+
+/* ---------- sound: plastic, cardboard and sleeve foley, built live ---------- */
+let ac=null,soundOn=true,bus=null;
+function audio(){
+ if(ac)return ac;
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();const comp=ac.createDynamicsCompressor();bus=ac.createGain();bus.gain.value=.9;bus.connect(comp).connect(ac.destination)}catch(e){ac=null}
+ return ac;
+}
+/* a noise burst shaped by an envelope function, through one filter, at time t */
+function burst(t,dur,env,type,f,q,gain,f2){
+ const n=Math.max(1,Math.floor(ac.sampleRate*dur)),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*env(i/n);
+ const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();
+ src.buffer=b;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;g.gain.value=gain;
+ src.connect(fl).connect(g).connect(bus);src.start(t);
+}
+/* a short resonant knock: the body of a hollow plastic case */
+function knock(t,f,gain,decay){
+ const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.82,t+decay);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+decay);o.connect(g).connect(bus);o.start(t);o.stop(t+decay+.02);
+}
+const clickEnv=p=>Math.exp(-p*9),
+ grainEnv=p=>Math.sin(Math.PI*Math.min(1,p*1.2))*(.45+.55*Math.abs(Math.sin(p*61)*Math.sin(p*23))),
+ swishEnv=p=>Math.pow(Math.sin(Math.PI*p),2.2);
+function sfx(k){
+ if(!soundOn||!audio())return;
+ if(ac.state=='suspended')ac.resume();
+ const t=ac.currentTime+.01;
+ if(k=='reach'){burst(t,.42,swishEnv,'bandpass',380,.7,.35,900)}
+ if(k=='grab'){ /* fingers close on the case, it scrapes out between its neighbours */
+  burst(t,.025,clickEnv,'highpass',2200,.7,.55);knock(t,1450,.09,.05);
+  burst(t+.05,.32,grainEnv,'bandpass',1700,1.6,.55,2600);
+  burst(t+.05,.32,grainEnv,'lowpass',600,.7,.25);
+  burst(t+.36,.02,clickEnv,'highpass',3000,.7,.35);knock(t+.36,1900,.05,.035);
+ }
+ if(k=='lift'){burst(t,.6,swishEnv,'bandpass',520,.6,.28,1300);burst(t+.1,.05,clickEnv,'bandpass',2400,2,.12)}
+ if(k=='shelve'){ /* slides back in and taps the back of the shelf */
+  burst(t,.28,grainEnv,'bandpass',2000,1.6,.5,1400);
+  burst(t+.27,.03,clickEnv,'highpass',1800,.7,.8);knock(t+.27,1200,.14,.07);knock(t+.27,2300,.05,.04);
+  burst(t+.33,.02,clickEnv,'highpass',2600,.7,.3);
+ }
+ if(k=='servo'){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(140,t);o.frequency.linearRampToValueAtTime(260,t+.35);o.frequency.linearRampToValueAtTime(180,t+.7);f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.08);g.gain.linearRampToValueAtTime(0,t+.75);o.connect(f).connect(g).connect(bus);o.start(t);o.stop(t+.8)}
+ if(k=='af'){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='square';o.frequency.setValueAtTime(1900,t);o.frequency.linearRampToValueAtTime(2400,t+.07);o.frequency.linearRampToValueAtTime(2100,t+.14);f.type='bandpass';f.frequency.value=2600;f.Q.value=3;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+.01);g.gain.setValueAtTime(.012,t+.13);g.gain.linearRampToValueAtTime(0,t+.16);o.connect(f).connect(g).connect(bus);o.start(t);o.stop(t+.18);burst(t+.17,.01,clickEnv,'highpass',4000,.7,.05)}
+ if(k=='tap'){burst(t,.02,clickEnv,'highpass',2800,.7,.35);knock(t,1700,.05,.03)}
+ if(k=='turn'){burst(t,.12,grainEnv,'bandpass',2600,3,.08)}
+}
+addEventListener('pointerdown',()=>{if(soundOn&&audio()&&ac.state=='suspended')ac.resume()},{capture:true,passive:true});
+$('#snd').onclick=()=>{
+ soundOn=!soundOn;if(soundOn&&audio())ac.resume();
+ /* one switch for everything: the music fades out and back in with the sound effects */
+ if(window.musicGain&&ac){musicGain.gain.cancelScheduledValues(ac.currentTime);musicGain.gain.setTargetAtTime(soundOn?.17:0,ac.currentTime,.25)}
+ $('#snd').textContent=soundOn?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',soundOn);store.set('svc-snd',soundOn?'1':'0');
+};
+if(store.get('svc-snd')=='0'){soundOn=false;$('#snd').textContent='Sound off';$('#snd').setAttribute('aria-pressed','false')}
+
+/* ---------- background music: always on, quiet and a little muffled, like the store's ceiling speakers; loops forever ---------- */
+{let started=false;
+ const start=()=>{if(started||!audio())return;started=true;if(ac.state=='suspended')ac.resume();
+  fetch('p/music.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(buf=>{
+   const src=ac.createBufferSource(),lp=ac.createBiquadFilter(),g=ac.createGain();
+   src.buffer=buf;src.loop=true;lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.5;
+   g.gain.value=0;src.connect(lp).connect(g).connect(ac.destination);src.start();window.musicGain=g;g.gain.setTargetAtTime(soundOn?.17:0,ac.currentTime,1.5);
+  }).catch(()=>{started=false})};
+ start();addEventListener('pointerdown',start,{capture:true});addEventListener('keydown',start,{capture:true});}
+
+/* ---------- silent TV static on the store's TV ---------- */
+{const c=$('#tvn'),x=c.getContext('2d'),W=c.width,H=c.height,im=x.createImageData(W,H),d=im.data;let roll=0,last=0;
+ const tick=ts=>{
+  if(ts-last>33){last=ts;roll=(roll+1.3)%(H*2);
+   for(let y=0;y<H;y++){const band=Math.max(0,1-Math.abs(y-(roll-H*.5))/(H*.22))*55,row=Math.random()<.04?60:0;
+    for(let xx=0;xx<W;xx++){const i=(y*W+xx)*4,v=Math.min(255,Math.random()*200+30+band+row);d[i]=v*.9;d[i+1]=v*.95;d[i+2]=Math.min(255,v*1.08);d[i+3]=255}}
+   x.putImageData(im,0,0)}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);}
+
+/* ---------- start ---------- */
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(inspecting<0)layout()},150)});
+document.body.classList.add('intro');
+layout();
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.remove('intro'),250));
+}
+</script>
+</body>
+</html>
